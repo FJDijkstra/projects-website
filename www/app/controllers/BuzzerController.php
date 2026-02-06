@@ -2,6 +2,7 @@
 
 use MyApp\Controller;
 use MyApp\Team;
+use MyApp\Buzz;
 
 /**
  * HomeController Class
@@ -13,10 +14,12 @@ class BuzzerController extends Controller
     protected Team $team;
     public function __construct()
     {
-        var_dump($_GET);
         $teamid = isset($_GET['team']) ? (int) $_GET['team'] : 0;
         if ($teamid > 0) {
             $this->team = Team::getById($teamid);
+        }
+        if (isset($_GET['teamid'])) {
+            Buzz::createNew($_GET['teamid']);
         }
     }
     /**
@@ -26,6 +29,7 @@ class BuzzerController extends Controller
     {
         $data['title'] = "Buzzer";
         $data['teamname'] = ($this->team)->name;
+        $data['teamid'] = ($this->team)->id;
         $this->template('header', $data);
         $this->template('navbar', $data);
         $this->view('buzzer', $data);
