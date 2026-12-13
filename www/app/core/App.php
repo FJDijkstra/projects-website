@@ -45,6 +45,7 @@ class App {
         $this->router->addRoute('feedback', 'FeedbackController@index');
         $this->router->addRoute('counters', 'CountersController@index');
         $this->router->addRoute('counter', 'CounterController@index');
+        $this->router->addRoute('server', 'ServerStatusController@index');
         // Add more routes as needed
     }
 
