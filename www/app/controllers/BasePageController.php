@@ -29,7 +29,7 @@ abstract class BasePageController extends Controller
      */
     public function index()
     {
-        $this->template('header');
+        $this->template('header', ['title' => $this->get_title()]);
         $this->template('navbar', ['title' => $this->get_title()]);
         $this->template('errors');
         $this->get_content();
