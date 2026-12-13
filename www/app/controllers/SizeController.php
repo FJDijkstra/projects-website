@@ -3,9 +3,9 @@
 use MyApp\Controller;
 
 /**
- * HomeController Class
+ * SizeController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the size-related functionality.
  */
 class SizeController extends Controller
 {
