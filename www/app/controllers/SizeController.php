@@ -1,24 +1,23 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 
 /**
  * SizeController Class
  *
  * Represents the controller for the size-related functionality.
  */
-class SizeController extends Controller
+class SizeController extends BasePageController
 {
-    /**
-     * Display the index page.
-     */
-    public function index()
+   //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Size";
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('size', $data);
-        $this->template('footer');
+        return $this->view('size', [
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Size";
     }
 }

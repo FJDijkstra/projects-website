@@ -1,17 +1,16 @@
 <?php
 
-use MyApp\Controller;
-use MyApp\ErrorHandler;
+use MyApp\BasePageController;
 use MyApp\Team;
 use MyApp\Buzz;
 use MyApp\BuzzerSession;
 
 /**
- * HomeController Class
+ * BuzzerAdminController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the buzzer admin functionality.
  */
-class BuzzerAdminController extends Controller
+class BuzzerAdminController extends BasePageController
 {
     private $session_id = 0;
     public function __construct()
@@ -73,20 +72,20 @@ class BuzzerAdminController extends Controller
             exit;
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+    
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Buzzer";
-        $data['session_id'] = $this->session_id;
-        $data['session'] = BuzzerSession::getById($this->session_id);
-        $data['buzzes'] = Buzz::getBuzzesBySession($this->session_id);
-        $data['teams'] = Team::getTeamsBySession($this->session_id);
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('buzzerAdmin', $data);
-        $this->template('footer');
+        return $this->view('buzzerAdmin', [
+            'session_id' => $this->session_id,
+            'session' => BuzzerSession::getById($this->session_id),
+            'buzzes' => Buzz::getBuzzesBySession($this->session_id),
+            'teams' => Team::getTeamsBySession($this->session_id)
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Buzzer";
     }
 }

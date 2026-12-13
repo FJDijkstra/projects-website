@@ -1,6 +1,6 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 use MyApp\ErrorHandler;
 use MyApp\Team;
 use MyApp\Buzz;
@@ -10,7 +10,7 @@ use MyApp\Buzz;
  *
  * Represents the controller for the home-related functionality.
  */
-class BuzzerController extends Controller
+class BuzzerController extends BasePageController
 {
     private Team $team;
     public function __construct()
@@ -32,18 +32,17 @@ class BuzzerController extends Controller
             exit;
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+   
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Buzzer";
-        $data['teamname'] = ($this->team)->name;
-        $data['teamid'] = ($this->team)->id;
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('buzzer', $data);
-        $this->template('footer');
+       return $this->view('buzzer', [
+        'teamname' => $this->team->name,
+        'teamid' => $this->team->id,]);
+    }
+
+    public function get_title(): string
+    {
+        return "Buzzer";
     }
 }

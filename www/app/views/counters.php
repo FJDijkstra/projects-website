@@ -6,7 +6,7 @@
     foreach ($counters as $counter) {
         echo "<div class='counter-bar btn btn-primary d-flex flex-row m-1'>";
         echo "<a href='/counter?counter=$counter->id' class='counter-name w-75 h-100 m-2'>$counter->name</a>";
-        echo "<div class='counter-value w-25 bg-white m-2'>$counter->amount</div>";
+        echo "<div class='counter-value w-25 bg-white m-2'>$counter->value</div>";
         echo "<a onclick='deleteCounterButton($counter->id)' class='btn btn-danger m-2'><i class='fs-6 fa fa-trash'></i></a>";
         echo "</div>";
     }

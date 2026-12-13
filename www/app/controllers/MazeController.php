@@ -1,25 +1,24 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 
 /**
- * HomeController Class
+ * MazeController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the maze-related functionality.
  */
-class MazeController extends Controller
+class MazeController extends BasePageController
 {
-    /**
-     * Display the index page.
-     */
-    public function index()
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Maze";
-        $data['vs'] = isset($_GET['vs']) ? $_GET['vs'] : 0;
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('maze', $data);
-        $this->template('footer');
+        return $this->view('maze', [
+            'vs' => isset($_GET['vs']) ? $_GET['vs'] : 0
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Maze";
     }
 }

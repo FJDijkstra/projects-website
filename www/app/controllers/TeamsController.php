@@ -1,6 +1,6 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 use MyApp\Team;
 use MyApp\BuzzerSession;
 use MyApp\ErrorHandler;
@@ -10,7 +10,7 @@ use MyApp\ErrorHandler;
  *
  * Represents the controller for the teams-related functionality.
  */
-class TeamsController extends Controller
+class TeamsController extends BasePageController
 {
     private $session_id = 0;
     public function __construct()
@@ -45,20 +45,19 @@ class TeamsController extends Controller
             }
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+    
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Buzzer";
-        $data['session_id'] = $this->session_id;
-        $data['sessions'] = BuzzerSession::getBuzzerSessions();
-        $data['teams'] = Team::getTeamsBySession($this->session_id);
-        $data['session_id'] = $this->session_id;
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('teams', $data);
-        $this->template('footer');
+        return $this->view('teams', [
+            'session_id' => $this->session_id,
+            'sessions' => BuzzerSession::getBuzzerSessions(),
+            'teams' => Team::getTeamsBySession($this->session_id),
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Buzzer";
     }
 }

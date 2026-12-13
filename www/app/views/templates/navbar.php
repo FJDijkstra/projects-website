@@ -29,9 +29,18 @@
             <li class="nav-item">
                 <a class="nav-link" href="/size">Size</a>
             </li>
+             <li class="nav-item">
+                <a class="nav-link" href="/feedback">Feedback</a>
+            </li>
             <div class="w-100">
                 <li class="nav-item float-md-end">
-                    <a class="nav-link" href="/feedback">Feedback</a>
+                    <?php
+                    if (isset($_SESSION['user'])) {
+                        echo "<a class='nav-link' href='?logout=1'>Logout</a>";
+                    } else {
+                        echo "<a class='nav-link' href='/login'>Login</a>";
+                    }
+                    ?>
                 </li>
             </div>
             </ul>

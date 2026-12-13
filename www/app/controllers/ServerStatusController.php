@@ -1,24 +1,23 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 
 /**
  * ServerStatusController Class
  *
  * Represents the controller for the server status-related functionality.
  */
-class ServerStatusController extends Controller
+class ServerStatusController extends BasePageController
 {
-    /**
-     * Display the index page.
-     */
-    public function index()
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Server Status";
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('server_status', $data);
-        $this->template('footer');
+        return $this->view('server_status', [
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Server Status";
     }
 }

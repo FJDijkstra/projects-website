@@ -1,6 +1,6 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 use MyApp\ErrorHandler;
 use MyApp\Counter;
 
@@ -9,7 +9,7 @@ use MyApp\Counter;
  *
  * Represents the controller for the counter-related functionality.
  */
-class CounterController extends Controller
+class CounterController extends BasePageController
 {
     private Counter $counter;
     public function __construct()
@@ -36,18 +36,17 @@ class CounterController extends Controller
             exit;
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+    
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Counter";
-        $data['countername'] = ($this->counter)->name;
-        $data['counterid'] = ($this->counter)->id;
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('counter', $data);
-        $this->template('footer');
+        return $this->view('counter', [
+            'countername' => $this->counter->name,
+            'counterid' => $this->counter->id,]);
+    }
+
+    public function get_title(): string
+    {
+        return "Counter";
     }
 }

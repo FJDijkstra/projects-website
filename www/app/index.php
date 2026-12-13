@@ -11,4 +11,6 @@ require_once 'model/Buzz.php';
 require_once 'model/BuzzerSession.php';
 require_once 'model/Feedback.php';
 require_once 'model/Counter.php';
+require_once 'model/User.php';
+require_once 'controllers/BasePageController.php';
 session_start();
