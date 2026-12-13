@@ -1,16 +1,14 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 use MyApp\Feedback;
-use MyApp\Team;
-use MyApp\Buzz;
 
 /**
  * FeedbackController Class
  *
  * Represents the controller for the feedback-related functionality.
  */
-class FeedbackController extends Controller
+class FeedbackController extends BasePageController
 {
     public function __construct()
     {
@@ -20,17 +18,17 @@ class FeedbackController extends Controller
             exit;
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+  
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Feedback";
-        $data['feedback'] = Feedback::getFeedback();
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('feedback', $data);
-        $this->template('footer');
+        return $this->view('feedback', [
+            'feedback' => Feedback::getFeedback(),
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Feedback";
     }
 }

@@ -46,6 +46,7 @@ class App {
         $this->router->addRoute('counters', 'CountersController@index');
         $this->router->addRoute('counter', 'CounterController@index');
         $this->router->addRoute('server', 'ServerStatusController@index');
+        $this->router->addRoute('login', 'LoginController@index');
         // Add more routes as needed
     }
 

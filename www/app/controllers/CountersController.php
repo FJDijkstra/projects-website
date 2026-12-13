@@ -1,6 +1,6 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 use MyApp\Counter;
 
 /**
@@ -8,7 +8,7 @@ use MyApp\Counter;
  *
  * Represents the controller for the home-related functionality.
  */
-class CountersController extends Controller
+class CountersController extends BasePageController
 {
     public function __construct()
     {
@@ -23,17 +23,16 @@ class CountersController extends Controller
             exit;
         }
     }
-    /**
-     * Display the index page.
-     */
-    public function index()
+   
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Buzzer";
-        $data['counters'] = Counter::getCounters();
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('counters', $data);
-        $this->template('footer');
+        return $this->view('counters', [
+            'counters' => Counter::getCounters(),]);
+    }
+
+    public function get_title(): string
+    {
+        return "Counters";
     }
 }

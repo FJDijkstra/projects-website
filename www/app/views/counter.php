@@ -1,8 +1,8 @@
 <script>
 $(document).ready(function(){
-    $("#amount").load("/api/counterAmount.php?counter=<?= $counterid ?>");
+    $("#amount").load("/api/counterValue.php?counter=<?= $counterid ?>");
     setInterval(() => {
-        $("#amount").load("/api/counterAmount.php?counter=<?= $counterid ?> ");
+        $("#amount").load("/api/counterValue.php?counter=<?= $counterid ?> ");
     }, 1000);
 });
 </script>

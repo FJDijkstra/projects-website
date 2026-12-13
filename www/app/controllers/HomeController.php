@@ -1,24 +1,23 @@
 <?php
 
-use MyApp\Controller;
+use MyApp\BasePageController;
 
 /**
  * HomeController Class
  *
  * Represents the controller for the home-related functionality.
  */
-class HomeController extends Controller
+class HomeController extends BasePageController
 {
-    /**
-     * Display the index page.
-     */
-    public function index()
+    //display this pages content
+    public function get_content()
     {
-        $data['title'] = "Home";
-        $this->template('header', $data);
-        $this->template('navbar', $data);
-        $this->template('errors', $data);
-        $this->view('home', $data);
-        $this->template('footer');
+        return $this->view('home', [
+        ]);
+    }
+
+    public function get_title(): string
+    {
+        return "Home";
     }
 }

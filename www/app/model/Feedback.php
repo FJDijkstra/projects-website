@@ -21,7 +21,7 @@ class Feedback {
         $feedback_data = $stmt->get_result()->fetch_assoc();
 
         if ($feedback_data) {
-            return new Team(
+            return new Feedback(
                 $feedback_data['id'],
                 $feedback_data['feedback'],
                 $feedback_data['timestamp']
