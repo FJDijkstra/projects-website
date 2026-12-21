@@ -8,6 +8,10 @@ class ErrorHandler
         $_SESSION['errors'][] = $newError;
     }
 
+    public static function addSuccess(string $newSuccess){
+        $_SESSION['success'][] = $newSuccess;
+    }
+
     public static function printErrors(): void {
         $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
         if ($errors != []) {
@@ -16,5 +20,15 @@ class ErrorHandler
             echo '</center>';
         }
         $_SESSION['errors'] = [];
+    }
+
+    public static function printSuccess(): void {
+        $success = isset($_SESSION['success']) ? $_SESSION['success'] : [];
+        if ($success != []) {
+            echo "<center><h2 class='text-success'>Success</h2>\n";
+            echo "<p class='text-success'>".implode("<br />\n", $success)."</p>\n";
+            echo '</center>';
+        }
+        $_SESSION['success'] = [];
     }
 }

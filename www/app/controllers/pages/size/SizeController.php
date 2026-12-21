@@ -9,6 +9,11 @@ use MyApp\BasePageController;
  */
 class SizeController extends BasePageController
 {
+    public function __construct()
+    {
+        parent::__construct();
+    }
+    
    //display this pages content
     public function get_content()
     {

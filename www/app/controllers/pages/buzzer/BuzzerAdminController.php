@@ -15,6 +15,7 @@ class BuzzerAdminController extends BasePageController
     private $session_id = 0;
     public function __construct()
     {
+        parent::__construct();
         if (isset($_GET['session_id'])) {
             $this->session_id = (int) $_GET['session_id'];
         }

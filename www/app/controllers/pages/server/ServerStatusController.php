@@ -9,6 +9,10 @@ use MyApp\BasePageController;
  */
 class ServerStatusController extends BasePageController
 {
+    public function __construct()
+    {
+        parent::__construct();
+    }
     //display this pages content
     public function get_content()
     {

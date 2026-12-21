@@ -15,6 +15,7 @@ class TeamsController extends BasePageController
     private $session_id = 0;
     public function __construct()
     {
+        parent::__construct();
         $sessions = BuzzerSession::getBuzzerSessions();
         $this->session_id = $sessions[count($sessions) - 1]->id;
         if(isset($_GET['session'])) {

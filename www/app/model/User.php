@@ -71,6 +71,10 @@ class User {
             ErrorHandler::addError("Password is te lang");
             return NULL;
         }
+        if (strlen($password < 5)) {
+            ErrorHandler::addError("Password is te kort");
+            return NULL;
+        }
         Database::instance()->storeQuery("INSERT INTO `users` (username, password) VALUES ('$username', '$password')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
@@ -79,6 +83,30 @@ class User {
         }
 
         return null;
+    }
+
+    public function update(string $username, string $password) {
+        if ($username == "") {
+            ErrorHandler::addError("Geen username ingevuld");
+            return NULL;
+        }
+        if ($password == "") {
+            ErrorHandler::addError("Geen password ingevuld");
+            return NULL;
+        }
+        if (strlen($password) > 20) {
+            ErrorHandler::addError("Password is te lang");
+            return NULL;
+        }
+        if (strlen($password < 5)) {
+            ErrorHandler::addError("Password is te kort");
+            return NULL;
+        }
+        Database::instance()->storeQuery("UPDATE `users` SET username = '$username', password = '$password' WHERE id = ?");
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->bind_param('i', $this->id);
+        $stmt->execute();
+        return  User::getById($this->id);
     }
 
     public function verifyPassword(string $password): bool {
