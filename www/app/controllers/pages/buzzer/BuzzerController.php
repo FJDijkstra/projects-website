@@ -15,6 +15,8 @@ class BuzzerController extends BasePageController
     private Team $team;
     public function __construct()
     {
+        parent::__construct();
+        
         $team = NULL;
         $teamid = isset($_GET['team']) ? (int) $_GET['team'] : 0;
         if ($teamid > 0) {

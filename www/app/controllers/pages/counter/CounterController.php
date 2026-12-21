@@ -14,6 +14,7 @@ class CounterController extends BasePageController
     private Counter $counter;
     public function __construct()
     {
+        parent::__construct();
         $counter = NULL;
         $counterid = isset($_GET['counter']) ? (int) $_GET['counter'] : 0;
         if ($counterid > 0) {

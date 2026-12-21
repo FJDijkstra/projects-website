@@ -12,6 +12,7 @@ class CountersController extends BasePageController
 {
     public function __construct()
     {
+        parent::__construct();
         if(isset($_GET['countername'])) {
             Counter::createNew((string) $_GET['countername']);
             header("location: /counters");

@@ -1,6 +1,7 @@
 <?php
 
 namespace MyApp;
+
 use MyApp\Controller;
 
 /**
@@ -15,8 +16,6 @@ abstract class BasePageController extends Controller
     {
         if (isset($_GET['logout'])) {
             unset($_SESSION['user']);
-            header("location: /");
-            exit;
         }
     }
 

@@ -14,6 +14,7 @@ class LoginController extends BasePageController
 {
     public function __construct()
     {
+        parent::__construct();
         //new user
         $new_username = isset($_POST['new_username']) ? $_POST['new_username'] : '';
         if ($new_username != '') {

@@ -29,7 +29,7 @@ class App {
     }
 
     /**
-     * Defines application routes.
+     * Defines application routes. 'path/@controller@index'
      */
     protected function defineRoutes() {
         // Define your application routes
@@ -47,6 +47,7 @@ class App {
         $this->router->addRoute('counter', 'pages/counter/@CounterController@index');
         $this->router->addRoute('server', 'pages/server/@ServerStatusController@index');
         $this->router->addRoute('login', 'pages/user/@LoginController@index');
+        $this->router->addRoute('user', 'pages/user/@UserController@index');
         // Add more routes as needed
     }
 
