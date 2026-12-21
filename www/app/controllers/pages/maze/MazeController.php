@@ -12,7 +12,7 @@ class MazeController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('maze', [
+        return $this->view('pages/maze/maze', [
             'vs' => isset($_GET['vs']) ? $_GET['vs'] : 0
         ]);
     }

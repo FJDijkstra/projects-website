@@ -76,7 +76,7 @@ class BuzzerAdminController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('buzzerAdmin', [
+        return $this->view('pages/buzzer/buzzerAdmin', [
             'session_id' => $this->session_id,
             'session' => BuzzerSession::getById($this->session_id),
             'buzzes' => Buzz::getBuzzesBySession($this->session_id),

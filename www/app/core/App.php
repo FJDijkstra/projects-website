@@ -33,20 +33,20 @@ class App {
      */
     protected function defineRoutes() {
         // Define your application routes
-        $this->router->addRoute('', 'HomeController@index');
-        $this->router->addRoute('home', 'HomeController@index');
-        $this->router->addRoute('maze', 'MazeController@index');
-        $this->router->addRoute('memory', 'memoryController@index');
-        $this->router->addRoute('size', 'SizeController@index');
-        $this->router->addRoute('buzzer/teams', 'TeamsController@index');
-        $this->router->addRoute('buzzer', 'BuzzerController@index');
-        $this->router->addRoute('buzzer/admin', 'BuzzerAdminController@index');
-        $this->router->addRoute('buzzer/list', 'BuzzListController@index');
-        $this->router->addRoute('feedback', 'FeedbackController@index');
-        $this->router->addRoute('counters', 'CountersController@index');
-        $this->router->addRoute('counter', 'CounterController@index');
-        $this->router->addRoute('server', 'ServerStatusController@index');
-        $this->router->addRoute('login', 'LoginController@index');
+        $this->router->addRoute('', 'pages/@HomeController@index');
+        $this->router->addRoute('home', 'pages/@HomeController@index');
+        $this->router->addRoute('maze', 'pages/maze/@MazeController@index');
+        $this->router->addRoute('memory', 'pages/memory/@MemoryController@index');
+        $this->router->addRoute('size', 'pages/size/@SizeController@index');
+        $this->router->addRoute('buzzer/teams', 'pages/buzzer/@TeamsController@index');
+        $this->router->addRoute('buzzer', 'pages/buzzer/@BuzzerController@index');
+        $this->router->addRoute('buzzer/admin', 'pages/buzzer/@BuzzerAdminController@index');
+        $this->router->addRoute('buzzer/list', 'pages/buzzer/@BuzzListController@index');
+        $this->router->addRoute('feedback', 'pages/feedback/@FeedbackController@index');
+        $this->router->addRoute('counters', 'pages/counter/@CountersController@index');
+        $this->router->addRoute('counter', 'pages/counter/@CounterController@index');
+        $this->router->addRoute('server', 'pages/server/@ServerStatusController@index');
+        $this->router->addRoute('login', 'pages/user/@LoginController@index');
         // Add more routes as needed
     }
 
@@ -59,8 +59,8 @@ class App {
         $controllerAction = $this->router->route($path);
 
         if ($controllerAction) {
-            list($controllerName, $action) = explode('@', $controllerAction);
-            require_once '../app/controllers/' . ucfirst($controllerName) . '.php';
+            list($path, $controllerName, $action) = explode('@', $controllerAction);
+            require_once '../app/controllers/' . $path . ucfirst($controllerName) . '.php';
 
             $controllerClassName = ucfirst($controllerName);
             $controllerInstance = new $controllerClassName();

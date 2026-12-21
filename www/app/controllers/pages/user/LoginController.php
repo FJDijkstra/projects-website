@@ -57,7 +57,7 @@ class LoginController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('login', [
+        return $this->view('pages/user/login', [
         ]);
     }
 

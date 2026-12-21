@@ -22,7 +22,7 @@ class FeedbackController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('feedback', [
+        return $this->view('pages/feedback/feedback', [
             'feedback' => Feedback::getFeedback(),
         ]);
     }
