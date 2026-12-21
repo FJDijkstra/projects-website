@@ -39,6 +39,7 @@ class App {
         $this->router->addRoute('memory', 'pages/memory/@MemoryController@index');
         $this->router->addRoute('size', 'pages/size/@SizeController@index');
         $this->router->addRoute('buzzer/teams', 'pages/buzzer/@TeamsController@index');
+        $this->router->addRoute('buzzer/sessions', 'pages/buzzer/@SessionsController@index');
         $this->router->addRoute('buzzer', 'pages/buzzer/@BuzzerController@index');
         $this->router->addRoute('buzzer/admin', 'pages/buzzer/@BuzzerAdminController@index');
         $this->router->addRoute('buzzer/list', 'pages/buzzer/@BuzzListController@index');

@@ -4,6 +4,7 @@ use MyApp\BasePageController;
 use MyApp\Team;
 use MyApp\Buzz;
 use MyApp\BuzzerSession;
+use MyApp\ErrorHandler;
 
 /**
  * BuzzerAdminController Class
@@ -16,9 +17,30 @@ class BuzzerAdminController extends BasePageController
     public function __construct()
     {
         parent::__construct();
-        if (isset($_GET['session_id'])) {
+
+        //get session id from url if set
+         if (isset($_GET['session_id'])) {
             $this->session_id = (int) $_GET['session_id'];
+        } else {
+            ErrorHandler::addError("Geen sessie geselecteerd, kies een sessie");
+            header("location: /buzzer/sessions");
+            exit;
         }
+
+        //check if user is logged in and has access to this page
+        $user = $_SESSION['user'] ?? null;
+        if (!$user) {
+            ErrorHandler::addError("Je moet ingelogd zijn om deze pagina te bekijken.");
+            header("location: /home");
+            exit;
+        }
+        if ($user->role != 5 && $user->id != BuzzerSession::getById($this->session_id)->user) {
+            ErrorHandler::addError("Je hebt geen toegang tot deze pagina.");
+            header("location: /buzzer/teams?session=" . $this->session_id);
+            exit;
+        }
+
+        // Handle various actions based on GET parameters
         if (isset($_GET['setSeen'])) {
             Buzz::setSeen($_GET['setSeen']);
             header("location: /buzzer/admin?session_id=" . $this->session_id);

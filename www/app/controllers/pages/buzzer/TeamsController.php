@@ -12,38 +12,23 @@ use MyApp\ErrorHandler;
  */
 class TeamsController extends BasePageController
 {
-    private $session_id = 0;
+    private $session = null;
     public function __construct()
     {
         parent::__construct();
         $sessions = BuzzerSession::getBuzzerSessions();
-        $this->session_id = $sessions[count($sessions) - 1]->id;
+        $session_id = $sessions[0]->id;
         if(isset($_GET['session'])) {
-            $this->session_id = (int) $_GET['session'];
+            $this->session = BuzzerSession::getById((int) $_GET['session']);
+        } else {
+            $this->session = BuzzerSession::getById($session_id);
         }
     
         if(isset($_GET['teamname'])) {
-            Team::createNew((string) $_GET['teamname'], $this->session_id);
-            header("location: /buzzer/teams?session=" . $this->session_id);
+            Team::createNew((string) $_GET['teamname'], $this->session->id);
+            ErrorHandler::addSuccess("Team " . $_GET['teamname'] . " is toegevoegd");
+            header("location: /buzzer/teams?session=" . $this->session->id);
             exit;
-        }
-        if(isset($_GET['sessionname']) && isset($_GET['sessionpassword'])) {
-            $session = BuzzerSession::createNew((string) $_GET['sessionname'], (string) $_GET['sessionpassword']);
-            if ($session != null) {
-                $this->session_id = $session->id;
-            }
-            header("location: /buzzer/teams?session=" . $this->session_id);
-            exit;
-        }
-        if(isset($_GET['password'])) {
-            if ($_GET['password'] == BuzzerSession::checkPassword($this->session_id, (string) $_GET['password'])) {
-                header("location: /buzzer/admin?session_id=" . $this->session_id);
-                exit;
-            } else {
-                ErrorHandler::addError("Verkeerd wachtwoord, probeer opnieuw");
-                header("location: /buzzer/teams?session=" . $this->session_id);
-                exit;
-            }
         }
     }
     
@@ -51,9 +36,8 @@ class TeamsController extends BasePageController
     public function get_content()
     {
         return $this->view('pages/buzzer/teams', [
-            'session_id' => $this->session_id,
-            'sessions' => BuzzerSession::getBuzzerSessions(),
-            'teams' => Team::getTeamsBySession($this->session_id),
+            'session' => $this->session,
+            'teams' => Team::getTeamsBySession($this->session->id),
         ]);
     }
 

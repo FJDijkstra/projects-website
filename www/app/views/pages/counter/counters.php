@@ -17,7 +17,7 @@
 <form action="/counters" method="get" class="form-group p-2">
     <label  class=" m-1 my-auto" for="countername">Voeg een counter toe:</label>
     <div class="d-flex">
-        <input type="text" id="countername" name="countername" placeholder="type hier je naam" class='form-control m-2' minlength="1" maxlength="20">
+        <input type="text" id="countername" name="countername" placeholder="type hier de naam" class='form-control m-2' minlength="1" maxlength="20">
         <input class='btn btn-primary m-2' type="submit" value="Toevoegen">
     </div>
 </form>

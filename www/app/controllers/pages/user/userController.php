@@ -18,7 +18,7 @@ class UserController extends BasePageController
         $user = $_SESSION['user'] ?? null;
         if ($user == null) {
             ErrorHandler::addError("Je moet ingelogd zijn om deze pagina te bekijken.");
-            header("location: /login");
+            header("location: /home");
             exit;
         }
 
