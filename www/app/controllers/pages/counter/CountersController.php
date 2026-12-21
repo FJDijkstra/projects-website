@@ -27,7 +27,7 @@ class CountersController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('counters', [
+        return $this->view('pages/counter/counters', [
             'counters' => Counter::getCounters(),]);
     }
 

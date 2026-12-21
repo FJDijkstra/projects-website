@@ -49,7 +49,7 @@ class TeamsController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('teams', [
+        return $this->view('pages/buzzer/teams', [
             'session_id' => $this->session_id,
             'sessions' => BuzzerSession::getBuzzerSessions(),
             'teams' => Team::getTeamsBySession($this->session_id),

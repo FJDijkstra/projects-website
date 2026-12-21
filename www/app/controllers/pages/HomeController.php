@@ -7,17 +7,17 @@ use MyApp\BasePageController;
  *
  * Represents the controller for the home-related functionality.
  */
-class MemoryController extends BasePageController
+class HomeController extends BasePageController
 {
-   //display this pages content
+    //display this pages content
     public function get_content()
     {
-        return $this->view('memory', [
+        return $this->view('pages/home', [
         ]);
     }
 
     public function get_title(): string
     {
-        return "Memory";
+        return "Home";
     }
 }

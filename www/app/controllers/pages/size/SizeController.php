@@ -12,7 +12,7 @@ class SizeController extends BasePageController
    //display this pages content
     public function get_content()
     {
-        return $this->view('size', [
+        return $this->view('pages/size/size', [
         ]);
     }
 

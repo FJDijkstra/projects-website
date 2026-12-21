@@ -1,7 +1,6 @@
 <?php
 
 namespace MyApp;
-use HomeController;
 
 /**
  * Class Router

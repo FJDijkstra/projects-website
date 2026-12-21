@@ -12,7 +12,7 @@ class ServerStatusController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('server_status', [
+        return $this->view('pages/server/server_status', [
         ]);
     }
 

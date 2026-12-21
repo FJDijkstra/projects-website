@@ -40,7 +40,7 @@ class CounterController extends BasePageController
     //display this pages content
     public function get_content()
     {
-        return $this->view('counter', [
+        return $this->view('pages/counter/counter', [
             'countername' => $this->counter->name,
             'counterid' => $this->counter->id,]);
     }

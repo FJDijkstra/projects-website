@@ -36,7 +36,7 @@ class BuzzerController extends BasePageController
     //display this pages content
     public function get_content()
     {
-       return $this->view('buzzer', [
+       return $this->view('pages/buzzer/buzzer', [
         'teamname' => $this->team->name,
         'teamid' => $this->team->id,]);
     }
