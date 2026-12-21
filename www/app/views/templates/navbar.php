@@ -21,7 +21,7 @@
                 <a class="nav-link" href="/memory">(Meme)ory</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/buzzer/teams">Buzzer</a>
+                <a class="nav-link" href="/buzzer/sessions">Buzzer</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="/counters">Counters</a>
@@ -45,7 +45,7 @@
                 </a>
                         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkUser">
                         <a class="dropdown-item" href="/user">Profiel</a>
-                        <a class="dropdown-item" href="?logout=1">Log uit</a>
+                        <a class="dropdown-item" href="?' . $_SERVER["QUERY_STRING"] . '&logout=1">Log uit</a>
                         </div>';
                     } else {
                         echo "<a class='nav-link' href='/login'>Login</a>";

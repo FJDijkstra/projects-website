@@ -5,18 +5,22 @@ use MyApp\Database;
 class BuzzerSession {
     public $id;
 
+    public $user;
+
     public $name;
 
-    public $password;
+    public $username;
 
-    function __construct($id, $name, $password) {
+    function __construct($id, $user, $name, $username) {
         $this->id = $id;
+        $this->user = $user;
         $this->name = $name;
-        $this->password = $password;
+        $this->username = $username;
+
     } 
 
     public static function getById(int $id) {
-        Database::instance()->storeQuery('SELECT * FROM `buzzer_sessions` WHERE id = ?');
+        Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id WHERE buzzer_sessions.id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
         $stmt->execute();
@@ -25,8 +29,9 @@ class BuzzerSession {
         if ($session_data) {
             return new BuzzerSession(
                 $session_data['id'],
+                $session_data['user'],
                 $session_data['name'],
-                $session_data['password']
+                $session_data['username']
             );
         }
 
@@ -35,7 +40,7 @@ class BuzzerSession {
     }
 
     public static function getBuzzerSessions() {
-        Database::instance()->storeQuery('SELECT * FROM `buzzer_sessions`');
+        Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         $result = $stmt->get_result();
@@ -44,16 +49,17 @@ class BuzzerSession {
         while ($session_data = $result->fetch_assoc()) {
             $sessions[] = new BuzzerSession(
                 $session_data['id'],
+                $session_data['user'],
                 $session_data['name'],
-                $session_data['password']
+                $session_data['username']
             );
         }
 
         return $sessions;
     }
 
-    public static function createNew(string $name, string $password) {
-        Database::instance()->storeQuery("INSERT INTO `buzzer_sessions` (name, password) VALUES ('$name', '$password')");
+    public static function createNew(int $user, string $name) {
+        Database::instance()->storeQuery("INSERT INTO `buzzer_sessions` (user, name) VALUES ('$user', '$name')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         if ($stmt->insert_id) {
@@ -75,13 +81,5 @@ class BuzzerSession {
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
     }
-
-    public static function checkPassword(int $id, string $password) {
-        $session = BuzzerSession::getById($id);
-        if ($session) {
-            return $session->password === $password;
-        }
-    }
-
 }
 ?>

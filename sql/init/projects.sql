@@ -42,8 +42,8 @@ CREATE TABLE `teams` (
 
 CREATE TABLE `buzzer_sessions` (
   `id` int(11) NOT NULL,
-  `name` text NOT NULL,
-  `password` text NOT NULL
+  `user` int(11) NOT NULL,
+  `name` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -184,6 +184,12 @@ ALTER TABLE `users`
 --
 ALTER TABLE `buzz`
   ADD CONSTRAINT `buzz_team` FOREIGN KEY (`team`) REFERENCES `teams` (`id`);
+
+--
+-- Constraints for table `buzzer_sessions`
+--
+ALTER TABLE `buzzer_sessions`
+  ADD CONSTRAINT `buzzer_sessions_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
 
 --
 -- Constraints for table `teams`

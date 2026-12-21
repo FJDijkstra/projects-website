@@ -19,7 +19,7 @@ class FeedbackController extends BasePageController
         $user = $_SESSION['user'] ?? null;
         if (!$user) {
             ErrorHandler::addError("Je moet ingelogd zijn om deze pagina te bekijken.");
-            header("location: /login");
+            header("location: /home");
             exit;
         }
 

@@ -116,7 +116,7 @@ class Counter {
         $stmt->execute();
     }
 
-    public static function clearAmounts() {
+    public static function clearCounterValues() {
         Database::instance()->storeQuery('UPDATE counters SET value = 0');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
