@@ -29,9 +29,13 @@
             <li class="nav-item">
                 <a class="nav-link" href="/size">Size</a>
             </li>
-             <li class="nav-item">
+            <?php
+            if (isset($_SESSION['user'])) {
+             echo '<li class="nav-item">
                 <a class="nav-link" href="/feedback">Feedback</a>
-            </li>
+            </li>';
+            }
+            ?>
             <div class="w-100">
                 <li class="nav-item dropdown float-md-end">
                     <?php

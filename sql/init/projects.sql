@@ -68,6 +68,7 @@ CREATE TABLE `buzz` (
 
 CREATE TABLE `feedback` (
   `id` int(11) NOT NULL,
+  `user` int(11) NOT NULL,
   `feedback` text NOT NULL,
   `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -93,7 +94,7 @@ CREATE TABLE `counters` (
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
-  `username` text NOT NULL,
+  `username` varchar(50) NOT NULL,
   `password` text NOT NULL,
   `role`int(11) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -137,6 +138,9 @@ ALTER TABLE `counters`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `users`
+  ADD UNIQUE (username);
   
 
 --
@@ -176,7 +180,6 @@ ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- Constraints for table `articles`
 -- Constraints for table `buzz`
 --
 ALTER TABLE `buzz`
@@ -187,6 +190,12 @@ ALTER TABLE `buzz`
 --
 ALTER TABLE `teams`
   ADD CONSTRAINT `teams_buzzer_session` FOREIGN KEY (`buzzer_session`) REFERENCES `buzzer_sessions` (`id`);
+
+--
+-- Constraints for table `feedback`
+--
+ALTER TABLE `feedback`
+  ADD CONSTRAINT `feedback_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
 
 COMMIT;
 
