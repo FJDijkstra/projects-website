@@ -23,6 +23,11 @@ class LoginController extends BasePageController
             if ($new_password != $new_password_repeat) {
                 ErrorHandler::addError("Wachtwoorden komen niet overeen");
             } else {
+                if (User::getByUsername($new_username) != NULL) {
+                    ErrorHandler::AddError("Deze gebruikersnaam is al in gebruik");
+                    header("location: /login?signup=true");
+                    exit;
+                }
                 $user = User::createNew($new_username, $new_password);
                 if ($user != NULL) {
                     $_SESSION['user'] = $user;

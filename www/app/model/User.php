@@ -94,6 +94,10 @@ class User {
             ErrorHandler::addError("Password is te kort");
             return NULL;
         }
+        if (User::getByUsername($username) != NULL) {
+            ErrorHandler::AddError("Deze gebruikersnaam is al in gebruik");
+            return NULL;
+        }
         Database::instance()->storeQuery("INSERT INTO `users` (username, password) VALUES ('$username', '$password')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
