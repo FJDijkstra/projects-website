@@ -15,13 +15,24 @@ class CounterController extends BasePageController
     public function __construct()
     {
         parent::__construct();
-        $counter = NULL;
-        $counterid = isset($_GET['counter']) ? (int) $_GET['counter'] : 0;
-        if ($counterid > 0) {
-            $counter = Counter::getById($counterid);
+        //check if there is a counter given in the GET
+        if (!isset($_GET['counter'])) {
+            ErrorHandler::addError("Je hebt geen counter geselecteerd");
+            header("location: /counters");
+            exit;
         }
+        //check if the counter exists
+        $counterid = (int) $_GET['counter'];
+        $counter = Counter::getById($counterid);
         if ($counter == NULL) {
             ErrorHandler::addError("Deze counter bestaat niet");
+            header("location: /counters");
+            exit;
+        }
+        //check if the user has access to the counter
+        $user = $_SESSION['user'] ?? NULL;
+        if ($counter->visibility != Counter::OTHERS_ALL && ($user == NULL || ($counter->user != $user->id && $user->role < 4))){
+            ErrorHandler::addError("Je hebt geen toegang tot deze counter");
             header("location: /counters");
             exit;
         }

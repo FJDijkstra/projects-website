@@ -4,13 +4,21 @@ use MyApp\Database;
 
 class Counter {
     public $id;
+    public $user;
     public $name;
     public $value;
+    public $visibility;
 
-    function __construct($id, $name, $value) {
+    public const OTHERS_ALL = 1;
+    public const OTHERS_VIEW = 2;
+    public const OTHERS_NONE = 3;
+
+    function __construct($id, $user, $name, $value, $visibility) {
         $this->id = $id;
+        $this->user = $user;
         $this->name = $name;
         $this->value = $value;
+        $this->visibility = $visibility;
     } 
 
     public static function getById(int $id) {
@@ -23,8 +31,10 @@ class Counter {
         if ($counter_data) {
             return new Counter(
                 $counter_data['id'],
+                $counter_data['user'],
                 $counter_data['name'],
-                $counter_data['value']
+                $counter_data['value'],
+                $counter_data['visibility']
             );
         }
 
@@ -32,13 +42,17 @@ class Counter {
 
     }
 
-    public static function createNew(string $name) {
+    public static function createNew(int $user, string $name, int $visibility) {
         if ($name == "") {
             ErrorHandler::addError("Geen naam ingevuld");
             return NULL;
         }
         if (strlen($name) > 20) {
-            ErrorHandler::addError("Leuk geprobeerd, maar helaas");
+            ErrorHandler::addError("De naam is te lang");
+            return NULL;
+        }
+        if ($visibility > 3 || $visibility < 1) {
+             ErrorHandler::addError("Geen geldige zichtbaarheids stand");
             return NULL;
         }
         $counters = Counter::getCounters();
@@ -48,7 +62,7 @@ class Counter {
                 return NULL;
             }
         }
-        Database::instance()->storeQuery("INSERT INTO `counters` (name, value) VALUES ('$name', 0)");
+        Database::instance()->storeQuery("INSERT INTO `counters` (user, name, value, visibility) VALUES ('$user', '$name', 0, '$visibility')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         if ($stmt->insert_id) {
@@ -68,8 +82,10 @@ class Counter {
         while ($counter_data = $result->fetch_assoc()) {
             $counters[$counter_data['id']] = new Counter(
                 $counter_data['id'],
+                $counter_data['user'],
                 $counter_data['name'],
-                $counter_data['value']
+                $counter_data['value'],
+                $counter_data['visibility']
             );
         }
 
