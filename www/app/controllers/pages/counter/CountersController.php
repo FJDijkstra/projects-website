@@ -5,9 +5,9 @@ use MyApp\Counter;
 use MyApp\ErrorHandler;
 
 /**
- * HomeController Class
+ * CountersController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the counters-related functionality.
  */
 class CountersController extends BasePageController
 {

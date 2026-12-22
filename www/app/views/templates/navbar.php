@@ -35,6 +35,16 @@
                 <a class="nav-link" href="/feedback">Feedback</a>
             </li>';
             }
+            if (isset($_SESSION['user']) && $_SESSION['user']->role == 5) {
+                echo '<li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkMaze" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Admin
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMaze">
+                <a class="dropdown-item" href="/admin/users">users</a>
+                </div>
+                </li>';
+            }
             ?>
             <div class="w-100">
                 <li class="nav-item dropdown float-md-end">
