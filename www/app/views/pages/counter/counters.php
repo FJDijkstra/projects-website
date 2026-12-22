@@ -15,7 +15,7 @@
 ?>
 
 <div class="text-center m-4 h-100">
-<h4>Counters</h4>
+<h1>Counters</h1>
 <div class="h-50 overflow-y-auto mb-5">
 <div class="d-flex flex-column justify-content-center">
 <?php
@@ -37,7 +37,12 @@
 </div>
 </div>
 <h4 class="mb-0">Maak een counter aan:</h4>
-<form action="/counters" method="get" class="form-group p-2">
+<?php
+if (!isset($_SESSION['user'])){
+    echo "<p>Log in om een counter aan te maken!</p>";
+}
+?>
+<form action="/counters" method="get" class="form-group p-2" <? echo !isset($_SESSION['user']) ? 'hidden' : ''; ?>>
     <label  class=" m-1 my-auto" for="countername">Voeg een counter toe:</label>
     <div class="d-flex">
         <input type="text" id="countername" name="countername" placeholder="type hier de naam" class='form-control m-2' minlength="1" maxlength="20">
