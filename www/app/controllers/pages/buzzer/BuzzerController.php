@@ -6,9 +6,9 @@ use MyApp\Team;
 use MyApp\Buzz;
 
 /**
- * HomeController Class
+ * BuzzerController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the buzzer-related functionality.
  */
 class BuzzerController extends BasePageController
 {

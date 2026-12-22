@@ -31,7 +31,7 @@
 
 <?php
 $user = $_SESSION['user'] ?? null;
-if ($user != null && ($user->role == 5 || $user->id == $session->user)) {
+if ($user != null && ($user->role >= 4 || $user->id == $session->user)) {
     echo "<div class='text-center m-4 mb-5 pb-5'>";
     echo "<a class='btn btn-secondary m-2' href='/buzzer/admin?session_id=$session->id'>Ga naar admin pagina</a>";
     echo "</div>";

@@ -3,9 +3,9 @@
 use MyApp\BasePageController;
 
 /**
- * HomeController Class
+ * MemoryController Class
  *
- * Represents the controller for the home-related functionality.
+ * Represents the controller for the memory-related functionality.
  */
 class MemoryController extends BasePageController
 {

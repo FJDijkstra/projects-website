@@ -58,6 +58,25 @@ class User {
 
     }
 
+    public static function getUsers(){
+        Database::instance()->storeQuery('SELECT * FROM users');
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $users = [];
+        while ($user_data = $result->fetch_assoc()) {
+            array_push($users, new User(
+                $user_data['id'],
+                $user_data['username'],
+                $user_data['password'],
+                $user_data['role'],
+            ));
+        }
+
+        return $users;
+    }
+
     public static function createNew(string $username, string $password) {
         if ($username == "") {
             ErrorHandler::addError("Geen username ingevuld");
@@ -85,7 +104,7 @@ class User {
         return null;
     }
 
-    public function update(string $username, string $password) {
+    public function updateProfile(string $username, string $password) {
         if ($username == "") {
             ErrorHandler::addError("Geen username ingevuld");
             return NULL;
@@ -103,6 +122,18 @@ class User {
             return NULL;
         }
         Database::instance()->storeQuery("UPDATE `users` SET username = '$username', password = '$password' WHERE id = ?");
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->bind_param('i', $this->id);
+        $stmt->execute();
+        return  User::getById($this->id);
+    }
+
+    public function updateRole(int $role) {
+        if ($role < 0 || $role > 5) {
+            ErrorHandler::addError("Not a valid role");
+            return NULL;
+        }
+        Database::instance()->storeQuery("UPDATE `users` SET role = '$role' WHERE id = ?");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $this->id);
         $stmt->execute();

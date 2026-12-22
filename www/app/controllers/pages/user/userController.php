@@ -27,7 +27,7 @@ class UserController extends BasePageController
         if ($new_username != '') {
             $password = isset($_POST['password']) ? $_POST['password'] : '';
             if ($user->verifyPassword($password)) {
-                $user = $user->update($new_username, $password);
+                $user = $user->updateProfile($new_username, $password);
                 $_SESSION['user'] = $user;
                 ErrorHandler::addSuccess("Gebruikersnaam succesvol veranderd");
             } else {
@@ -40,7 +40,7 @@ class UserController extends BasePageController
         if ($new_password != '') {
             $old_password = isset($_POST['old_password']) ? $_POST['old_password'] : '';
             if ($user->verifyPassword($old_password)) {
-                $user = $user->update($user->username, $new_password);
+                $user = $user->updateProfile($user->username, $new_password);
                 $_SESSION['user'] = $user;
                 ErrorHandler::addSuccess("Wachtwoord succesvol veranderd");
             } else {

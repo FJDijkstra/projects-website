@@ -9,11 +9,7 @@
         <select name="session" id="session" required class='form-select m-2'>
             <?php
             foreach ($sessions as $session) {
-                if ($session->id == $session_id) {
-                    echo "<option selected value='$session->id'>$session->name - $session->username</option>";
-                } else {
-                    echo "<option value='$session->id'>$session->name - $session->username</option>";
-                }
+                echo "<option value='$session->id'>$session->name - $session->username</option>";
             }
             ?>
         </select>

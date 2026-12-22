@@ -49,6 +49,7 @@ class App {
         $this->router->addRoute('server', 'pages/server/@ServerStatusController@index');
         $this->router->addRoute('login', 'pages/user/@LoginController@index');
         $this->router->addRoute('user', 'pages/user/@UserController@index');
+        $this->router->addRoute('admin/users', 'pages/admin/@UsersController@index');
         // Add more routes as needed
     }
 
