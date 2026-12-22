@@ -1,6 +1,8 @@
+<?php echo "<input type='hidden' id='server' name='server' value='" . $_ENV['MC_SERVER'] . "'/>"; ?>
 <script>
+$mc_server = document.getElementById('server').value;
 $(document).ready(async function(){
-    $query = await fetch("https://api.mcsrvstat.us/3/wikel.tjirk.nl:25565");
+    $query = await fetch("https://api.mcsrvstat.us/3/" + $mc_server);
     $status = await $query.json();
     $("#online").text($status["online"]);
     if ($status["online"]){
@@ -20,7 +22,7 @@ $(document).ready(async function(){
         $("#players").text("0 / 0");
     }
     setInterval(async () => {
-        $query = await fetch("https://api.mcsrvstat.us/3/wikel.tjirk.nl:25565");
+        $query = await fetch("https://api.mcsrvstat.us/3/" + $mc_server);
         $status = await $query.json();
         $("#online").text($status["online"]);
         if ($status["online"]){
@@ -44,7 +46,7 @@ $(document).ready(async function(){
 </script>
 <div class="text-center display-block">
     <h1>Kiwilands Status</h1>
-    <img src="https://api.mcsrvstat.us/icon/wikel.tjirk.nl:25565" alt="Server Icon" class="mb-2" width="128" height="128">
+    <img src="https://api.mcsrvstat.us/icon/<? echo $_ENV['MC_SERVER']; ?>" alt="Server Icon" class="mb-2" width="128" height="128">
     <div id="motd"></div>
     <h3>Online Status</h3>
     <p id="online">loading ...</p>

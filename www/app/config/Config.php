@@ -6,16 +6,16 @@
  * Define the constants for the database connection.
  */
 define("DB_HOST", "db"); // you can add specified port number ex: localhost:3306
-define("DB_USER", "foppe");
-define("DB_PASS", "projects");
-define("DB_NAME", "projects");
+define("DB_USER", $_ENV['MYSQL_USER']);
+define("DB_PASS",  $_ENV['MYSQL_PASSWORD']);
+define("DB_NAME",  $_ENV['MYSQL_DATABASE']);
 
 /**
  * Base URL Configuration
  *
  * Define the base URL for the application.
  */
-define("BASEURL", "http://localhost");
+define("BASEURL", $_ENV["BASE_URL"]);
 
 /**
  * Environment Configuration
@@ -23,7 +23,7 @@ define("BASEURL", "http://localhost");
  * Set the environment mode for the application.
  * Possible values: 'development', 'production', etc.
  */
-define("ENVIRONMENT", "development");
+define("ENVIRONMENT", $_ENV['ENVIRONMENT']);
 
 /**
  * Disable Error Reporting on Production

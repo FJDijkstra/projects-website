@@ -2,7 +2,14 @@ services:
   www:
         build: docker
         ports: 
-            - "8080:80"
+            - "${APP_PORT}:80"
+        environment:
+            MYSQL_DATABASE: ${MYSQL_DATABASE}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            ENVIRONMENT: ${ENVIRONMENT}
+            BASE_URL: ${BASE_URL}
+            MC_SERVER: ${MC_SERVER}
         volumes:
             - ./www:/var/www/html/
         depends_on:
@@ -14,12 +21,12 @@ services:
   db:
         image: mysql:5.7
         ports: 
-            - "3306:3306"
+            - "${DB_PORT}:3306"
         environment:
-            MYSQL_DATABASE: projects
-            MYSQL_USER: foppe
-            MYSQL_PASSWORD: projects
-            MYSQL_ROOT_PASSWORD: projects
+            MYSQL_DATABASE: ${MYSQL_DATABASE}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
         volumes:
             - ./sql/init:/docker-entrypoint-initdb.d
             - persistent:/var/lib/mysql
@@ -29,11 +36,11 @@ services:
   phpmyadmin:
         image: phpmyadmin/phpmyadmin
         ports:
-            - 8000:80
+            - ${PMA_PORT}:80
         environment:
-            MYSQL_USER: foppe
-            MYSQL_PASSWORD: projects
-            MYSQL_ROOT_PASSWORD: projects
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
         depends_on:
             - db
         restart: unless-stopped
