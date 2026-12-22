@@ -83,8 +83,10 @@ CREATE TABLE `feedback` (
 
 CREATE TABLE `counters` (
   `id` int(11) NOT NULL,
+  `user` int(11) NOT NULL,
   `name` text NOT NULL,
-  `value` int(11) NOT NULL DEFAULT '0'
+  `value` int(11) NOT NULL DEFAULT '0',
+  `visibility` int(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
@@ -96,7 +98,7 @@ CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` text NOT NULL,
-  `role`int(11) NOT NULL DEFAULT '0'
+  `role`int(1) NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -202,6 +204,13 @@ ALTER TABLE `teams`
 --
 ALTER TABLE `feedback`
   ADD CONSTRAINT `feedback_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
+
+
+--
+-- Constraints for table `counters`
+--
+ALTER TABLE `counters`
+  ADD CONSTRAINT `counters_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
 
 COMMIT;
 

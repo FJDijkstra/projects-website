@@ -2,6 +2,7 @@
 
 use MyApp\BasePageController;
 use MyApp\Counter;
+use MyApp\ErrorHandler;
 
 /**
  * HomeController Class
@@ -13,15 +14,23 @@ class CountersController extends BasePageController
     public function __construct()
     {
         parent::__construct();
-        if(isset($_GET['countername'])) {
-            Counter::createNew((string) $_GET['countername']);
-            header("location: /counters");
-            exit;
+        $user = $_SESSION['user'] ?? NULL;
+        if(isset($_GET['countername']) && isset($_GET['countervis'])) {
+            if ($user != NULL){
+                Counter::createNew($user->id, (string) $_GET['countername'], (int) $_GET['countervis']);
+                header("location: /counters");
+                exit;
+            }
         }
         if(isset($_GET['delete'])) {
-            Counter::deleteCounter((int) $_GET['delete']);
-            header("location: /counters");
-            exit;
+            $id = (int) $_GET['delete'];
+            if ($user != NULL && ($user->role >= 4 || $user->id == Counter::getById($id)->user)){
+                Counter::deleteCounter($id);
+                header("location: /counters");
+                exit;
+            } else {
+                ErrorHandler::addError("Je hebt geen toestemming om deze counter te verwijderen");
+            }
         }
     }
    
