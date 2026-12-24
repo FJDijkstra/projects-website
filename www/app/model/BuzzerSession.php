@@ -40,7 +40,7 @@ class BuzzerSession {
     }
 
     public static function getBuzzerSessions() {
-        Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id');
+        Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id ORDER BY buzzer_sessions.name');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         $result = $stmt->get_result();

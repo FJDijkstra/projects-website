@@ -50,6 +50,7 @@ class App {
         $this->router->addRoute('login', 'pages/user/@LoginController@index');
         $this->router->addRoute('user', 'pages/user/@UserController@index');
         $this->router->addRoute('admin/users', 'pages/admin/@UsersController@index');
+        $this->router->addRoute('maze/leaderboard', 'pages/maze/@LeaderboardController@index');
         // Add more routes as needed
     }
 

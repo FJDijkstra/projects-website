@@ -34,8 +34,6 @@ CREATE TABLE `teams` (
   `buzzer_session` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
--- --------------------------------------------------------
-
 --
 -- Table structure for table `buzzer_sessions`
 --
@@ -45,8 +43,6 @@ CREATE TABLE `buzzer_sessions` (
   `user` int(11) NOT NULL,
   `name` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
 
 --
 -- Table structure for table `buzzer`
@@ -59,9 +55,6 @@ CREATE TABLE `buzz` (
   `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-
--- ---------------------------------------------------------
-
 --
 -- Table structure for table `feedback`
 --
@@ -73,10 +66,6 @@ CREATE TABLE `feedback` (
   `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
--- --------------------------------------------------------
-
--- ---------------------------------------------------------
-
 --
 -- Table structure for table `counters`
 --
@@ -84,11 +73,10 @@ CREATE TABLE `feedback` (
 CREATE TABLE `counters` (
   `id` int(11) NOT NULL,
   `user` int(11) NOT NULL,
-  `name` text NOT NULL,
+  `name` varchar(100) NOT NULL,
   `value` int(11) NOT NULL DEFAULT '0',
   `visibility` int(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
 
 --
 -- Table structure for table `users`
@@ -99,6 +87,27 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `password` text NOT NULL,
   `role`int(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Table structure for table `maze_data`
+--
+CREATE TABLE `maze_data` (
+  `id` int(11) NOT NULL,
+  `user` int(11) NOT NULL,
+  `highscore` int(11) NOT NULL,
+  `completions` int(11) NOT NULL,
+  `biggest` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Table structure for table `memory_data`
+--
+CREATE TABLE `memory_data` (
+  `id` int(11) NOT NULL,
+  `user` int(11) NOT NULL,
+  `highscore` int(11) NOT NULL,
+  `completions` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
@@ -128,7 +137,6 @@ ALTER TABLE `buzz`
 ALTER TABLE `feedback`
   ADD PRIMARY KEY (`id`);
 
-
 --
 -- Indexes for table `counters`
 --
@@ -141,10 +149,30 @@ ALTER TABLE `counters`
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
 
+--
+-- Indexes for table `maze_data`
+--
+ALTER TABLE `maze_data`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `memory_data`
+--
+ALTER TABLE `memory_data`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Unique constraint for table `users`
+--
 ALTER TABLE `users`
   ADD UNIQUE (username);
-  
 
+--
+-- Unique constraint for table `counters`
+--
+ ALTER TABLE `counters`
+  ADD UNIQUE (name);
+  
 --
 -- AUTO_INCREMENT for table `teams`
 --
@@ -182,6 +210,18 @@ ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `maze_data`
+--
+ALTER TABLE `maze_data`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `memory_data`
+--
+ALTER TABLE `memory_data`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- Constraints for table `buzz`
 --
 ALTER TABLE `buzz`
@@ -205,12 +245,23 @@ ALTER TABLE `teams`
 ALTER TABLE `feedback`
   ADD CONSTRAINT `feedback_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
 
-
 --
 -- Constraints for table `counters`
 --
 ALTER TABLE `counters`
   ADD CONSTRAINT `counters_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `maze_data`
+--
+ALTER TABLE `maze_data`
+  ADD CONSTRAINT `maze_data_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `memory_data`
+--
+ALTER TABLE `memory_data`
+  ADD CONSTRAINT `memory_data_user` FOREIGN KEY (`user`) REFERENCES `users` (`id`);
 
 COMMIT;
 
