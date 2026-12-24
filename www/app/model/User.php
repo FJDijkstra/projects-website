@@ -59,7 +59,7 @@ class User {
     }
 
     public static function getUsers(){
-        Database::instance()->storeQuery('SELECT * FROM users');
+        Database::instance()->storeQuery('SELECT * FROM users ORDER BY username');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         $result = $stmt->get_result();

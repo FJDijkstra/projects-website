@@ -106,6 +106,8 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
   let start_time = Date.now();
   let end_time = Date.now();
   let finished = false;
+  let score = 0;
+  let updated = vs;
 
   // maak leeg doolhof
   let maze =  Array.from({ length: width }, () => Array.from({ length: height }, () => (
@@ -168,7 +170,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     ctx.fillText("Victory", w / 2 - ctx.measureText("Victory").width / 2 + scrollX, 75 + scrollY);
     if (!vs) {
       let red_cells = countCells(lred);
-      let score = Math.floor((100000 * red_cells) / Math.floor((end_time - start_time)));
+      score = Math.floor((100000 * red_cells) / Math.floor((end_time - start_time)));
       ctx.font = "40px Arial";
       let text = "score: " + score;
       ctx.fillText(text, w / 2 - ctx.measureText(text).width / 2 + scrollX, 130 + scrollY);
@@ -282,6 +284,12 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     drawObjects();
     if (finished) {
       drawVictory();
+      if (!updated) {
+          $.post("", {score: score, size: width * height}, function(data) {
+            updated = true;
+          })
+          updateScore();
+      }
     }
   }
 
@@ -624,6 +632,17 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
         runGame();
       }
     }, 500);
+  }
+
+  function updateScore() {
+    setTimeout(() => {
+      if (!updated) {
+          $.post("", {score: score, size: width * height}, function(data) {
+            updated = true;
+          })
+          updateScore();
+      }
+    }, 5000);
   }
 
   next.push([startw, 0]);
