@@ -16,12 +16,14 @@ class LoginController extends BasePageController
     {
         parent::__construct();
         //new user
-        $new_username = isset($_POST['new_username']) ? $_POST['new_username'] : '';
-        if ($new_username != '') {
+        if (isset($_POST['new_username'])) {
+            $new_username = $_POST['new_username'];
             $new_password = isset($_POST['new_password']) ? $_POST['new_password'] : '';
             $new_password_repeat = isset($_POST['new_password_repeat']) ? $_POST['new_password_repeat'] : '';
             if ($new_password != $new_password_repeat) {
                 ErrorHandler::addError("Wachtwoorden komen niet overeen");
+                header("location: /login?signup=true");
+                exit;
             } else {
                 if (User::getByUsername($new_username) != NULL) {
                     ErrorHandler::AddError("Deze gebruikersnaam is al in gebruik");

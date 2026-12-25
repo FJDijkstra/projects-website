@@ -82,22 +82,15 @@ class User {
             ErrorHandler::addError("Geen username ingevuld");
             return NULL;
         }
-        if ($password == "") {
-            ErrorHandler::addError("Geen password ingevuld");
-            return NULL;
-        }
-        if (strlen($password) > 20) {
-            ErrorHandler::addError("Password is te lang");
-            return NULL;
-        }
-        if (strlen($password < 5)) {
-            ErrorHandler::addError("Password is te kort");
-            return NULL;
-        }
         if (User::getByUsername($username) != NULL) {
             ErrorHandler::AddError("Deze gebruikersnaam is al in gebruik");
             return NULL;
         }
+        if (strlen($password < 6)) {
+            ErrorHandler::AddError("Wachtwoord is te kort");
+            return NULL;
+        }
+        $password = password_hash($password, PASSWORD_DEFAULT);
         Database::instance()->storeQuery("INSERT INTO `users` (username, password) VALUES ('$username', '$password')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
@@ -108,27 +101,33 @@ class User {
         return null;
     }
 
-    public function updateProfile(string $username, string $password) {
+    public function updateUsername(string $username) {
         if ($username == "") {
             ErrorHandler::addError("Geen username ingevuld");
             return NULL;
         }
-        if ($password == "") {
-            ErrorHandler::addError("Geen password ingevuld");
-            return NULL;
-        }
-        if (strlen($password) > 20) {
-            ErrorHandler::addError("Password is te lang");
-            return NULL;
-        }
-        if (strlen($password < 5)) {
-            ErrorHandler::addError("Password is te kort");
-            return NULL;
-        }
-        Database::instance()->storeQuery("UPDATE `users` SET username = '$username', password = '$password' WHERE id = ?");
+        Database::instance()->storeQuery("UPDATE `users` SET username = '$username' WHERE id = ?");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $this->id);
         $stmt->execute();
+
+        ErrorHandler::addSuccess("Gebruikersnaam is aangepast");
+        return  User::getById($this->id);
+    }
+
+    public function updatePassword(string $password) {
+        if (strlen($password < 6)) {
+            ErrorHandler::AddError("Wachtwoord is te kort");
+            return NULL;
+        }
+        $password = password_hash($password, PASSWORD_DEFAULT);
+
+        Database::instance()->storeQuery("UPDATE `users` SET password = '$password' WHERE id = ?");
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->bind_param('i', $this->id);
+        $stmt->execute();
+
+        ErrorHandler::addSuccess("Wachtwoord is aangepast");
         return  User::getById($this->id);
     }
 
@@ -145,7 +144,7 @@ class User {
     }
 
     public function verifyPassword(string $password): bool {
-        return $this->password === $password;
+        return password_verify($password, $this->password);
     }
 }
 ?>
