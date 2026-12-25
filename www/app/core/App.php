@@ -33,24 +33,35 @@ class App {
      */
     protected function defineRoutes() {
         // Define your application routes
+        //home
         $this->router->addRoute('', 'pages/@HomeController@index');
         $this->router->addRoute('home', 'pages/@HomeController@index');
+        //maze
         $this->router->addRoute('maze', 'pages/maze/@MazeController@index');
+        $this->router->addRoute('maze/leaderboard', 'pages/maze/@LeaderboardController@index');
+        //memory
         $this->router->addRoute('memory', 'pages/memory/@MemoryController@index');
+        $this->router->addRoute('memory/leaderboard', 'pages/memory/@LeaderboardController@index');
+        //size
         $this->router->addRoute('size', 'pages/size/@SizeController@index');
+        //buzzer
         $this->router->addRoute('buzzer/teams', 'pages/buzzer/@TeamsController@index');
         $this->router->addRoute('buzzer/sessions', 'pages/buzzer/@SessionsController@index');
         $this->router->addRoute('buzzer', 'pages/buzzer/@BuzzerController@index');
         $this->router->addRoute('buzzer/admin', 'pages/buzzer/@BuzzerAdminController@index');
         $this->router->addRoute('buzzer/list', 'pages/buzzer/@BuzzListController@index');
+        //feedback
         $this->router->addRoute('feedback', 'pages/feedback/@FeedbackController@index');
+        //counters
         $this->router->addRoute('counters', 'pages/counter/@CountersController@index');
         $this->router->addRoute('counter', 'pages/counter/@CounterController@index');
+        //server
         $this->router->addRoute('server', 'pages/server/@ServerStatusController@index');
+        //user
         $this->router->addRoute('login', 'pages/user/@LoginController@index');
         $this->router->addRoute('user', 'pages/user/@UserController@index');
+        //admin
         $this->router->addRoute('admin/users', 'pages/admin/@UsersController@index');
-        $this->router->addRoute('maze/leaderboard', 'pages/maze/@LeaderboardController@index');
         // Add more routes as needed
     }
 

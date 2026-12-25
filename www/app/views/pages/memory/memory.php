@@ -1,5 +1,6 @@
+<H1 id="memory-title" class="text-center m-2 mb-0">(Meme)ory</H1>
 <div class="h-100 overflow-auto">
-    <canvas id="gameCanvas" class="overflow-x-hidden overflow-y-auto"></canvas>
+    <canvas id="gameCanvas" class="overflow-x-hidden overflow-y-auto mt-0"></canvas>
 </div>
 
 <script>
@@ -16,10 +17,11 @@
         cardsOnCol++;
     }
     let xOffset = (canvas.width - cardsOnRow *  (cardSize + spacing)) / 2;
-    let yOffset = xOffset;
+    let yOffset = 30;
 
     let navset = document.getElementById("navbar").offsetHeight;
-    canvas.height = Math.max(cardsOnCol * (cardSize + spacing) + yOffset * 5, window.innerHeight - navset);
+    let header = document.getElementById("memory-title").offsetHeight;
+    canvas.height = Math.max((cardsOnCol * (cardSize + spacing)) + yOffset * 7, window.innerHeight - navset - header);
 
     let cardAmount = cardsOnRow * cardsOnCol;
 
@@ -66,7 +68,7 @@
     let card24 = {state: 0, color: "orchid", id: 23};
     let card25 = {state: 0, color: "peru", id: 24};
     let card26 = {state: 0, color: "pink", id: 25};
-    let card27 = {state: 0, color: "blue", id: 26};
+    let card27 = {state: 0, color: "aqua", id: 26};
     let card28 = {state: 0, color: "royalblue", id: 27};
     let card29 = {state: 0, color: "tan", id: 28};
     let card30 = {state: 0, color:  "teal", id: 29};
@@ -105,21 +107,29 @@
     let wait = false;
     let totalFound = 0;
     let turns = 0;
+    let updated = false;
 
     function updateGame() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         ctx.fillStyle = "black";
         ctx.font = "30px Arial";
-        ctx.fillText("you took " + turns + " turns!", canvas.width / 2 - ctx.measureText("you took " + turns + " turns!").width / 2, cardSize * cardsOnCol + spacing * cardsOnCol + 0.5 * spacing + yOffset * 2 );
-        ctx.font = "100px Arial";
+        ctx.fillText("je gebruikte " + turns + " beurten!", canvas.width / 2 - ctx.measureText("je gebruikte " + turns + " beurten!").width / 2, cardSize * cardsOnCol + spacing * cardsOnCol + yOffset * 2 );
+        ctx.font = "30px Arial";
         //victory
+        text = "speel opnieuw";
         if (totalFound == cardAmount) {
-            ctx.fillRect(canvas.width / 2 - ctx.measureText("try again").width / 2 - 25, yOffset,  ctx.measureText("try again").width + 50, 110);
+            ctx.fillRect(canvas.width / 2 - ctx.measureText(text).width / 2 - 25, yOffset,  ctx.measureText(text).width + 50, 60);
             ctx.fillStyle = "white";
-            ctx.fillRect(canvas.width / 2 - ctx.measureText("try again").width / 2 - 20, yOffset + 5, ctx.measureText("try again").width + 40, 100);
+            ctx.fillRect(canvas.width / 2 - ctx.measureText(text).width / 2 - 20, yOffset + 5, ctx.measureText(text).width + 40, 50);
             ctx.fillStyle = "black";
-            ctx.fillText("try again", canvas.width / 2 - ctx.measureText("try again").width / 2, yOffset + 80);
+            ctx.fillText(text, canvas.width / 2 - ctx.measureText(text).width / 2, yOffset + 35);
+            if (!updated) {
+                $.post("", {score: turns}, function(data) {
+                    updated = true;
+                })
+                updateScore();
+            }
         }
 
         let idx = 0;
@@ -162,9 +172,9 @@
         const clickX = event.offsetX;
         const clickY = event.offsetY;
         if (totalFound == cardAmount){
-            if (clickX > canvas.width / 2 - ctx.measureText("try again").width / 2 - 25 &&
-                clickX < canvas.width / 2 - ctx.measureText("try again").width / 2 - 25 + ctx.measureText("try again").width + 50 &&
-                clickY >  yOffset && clickY < yOffset + 110) {
+            if (clickX > canvas.width / 2 - ctx.measureText("speel opnieuw").width / 2 - 25 &&
+                clickX < canvas.width / 2 - ctx.measureText("speel opnieuw").width / 2 - 25 + ctx.measureText("speel opnieuw").width + 50 &&
+                clickY >  yOffset && clickY < yOffset + 60) {
                     location.reload();
             }
         }
@@ -187,7 +197,7 @@
                 }
                 if (select1 != -1 && select2 != -1) {
                     wait = true;
-                    if(cards[select1].color == cards[select2].color) {
+                    if(cards[select1].id == cards[select2].id) {
                         cards[select1].state = 2;
                         cards[select2].state = 2;
                         playSound(cards[select1].id);
@@ -207,12 +217,18 @@
         } 
     });
 
+    function updateScore() {
+        setTimeout(() => {
+        if (!updated) {
+            $.post("", {score: turns}, function(data) {
+                updated = true;
+            })
+            updateScore();
+        }
+        }, 5000);
+    }
+
     updateGame();
-
-
-
-
-
 
 </script>
 </html>
