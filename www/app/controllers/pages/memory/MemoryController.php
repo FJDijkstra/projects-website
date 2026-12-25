@@ -1,6 +1,7 @@
 <?php
 
 use MyApp\BasePageController;
+use MyApp\MemoryData;
 
 /**
  * MemoryController Class
@@ -12,6 +13,10 @@ class MemoryController extends BasePageController
     public function __construct()
     {
         parent::__construct();
+
+         if (isset($_POST['score']) && isset($_SESSION['user'])) {
+            MemoryData::finishedGame($_SESSION['user']->id, $_POST['score']);
+        }
     }
    //display this pages content
     public function get_content()
@@ -22,6 +27,6 @@ class MemoryController extends BasePageController
 
     public function get_title(): string
     {
-        return "Memory";
+        return "(Meme)ory";
     }
 }

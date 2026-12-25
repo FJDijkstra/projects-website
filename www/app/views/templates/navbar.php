@@ -13,12 +13,21 @@
                 Maze
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMaze">
-                <a class="dropdown-item" href="/maze">1 Player</a>
-                <a class="dropdown-item" href="/maze?vs=1">2 Player</a>
+                <a class="dropdown-item" href="/maze">1 Speler</a>
+                <a class="dropdown-item" href="/maze?vs=1">2 Speler</a>
+                <a class="dropdown-item" href="/maze/leaderboard">Leaderboard</a>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/memory">(Meme)ory</a>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkMemory" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                (Meme)ory
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMemory">
+                <a class="dropdown-item" href="/memory">Spel</a>
+                <a class="dropdown-item" href="/memory/leaderboard">Leaderboard</a>
+                </div>
+            </li>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="/buzzer/sessions">Buzzer</a>

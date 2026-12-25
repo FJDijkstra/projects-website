@@ -7,11 +7,11 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
   <div id="maze-form">
     <form id="sizes" class="form-group d-flex p-4">
         <?php echo "<input type='hidden' id='vs' name='vs' value='$vs'/>"; ?>
-        <label class="align-middle m-2 my-auto" for="height">Height:</label>
+        <label class="align-middle m-2 my-auto" for="height">Hoogte:</label>
         <?php echo "<input class='form-control w-10 m-2' type='number' id='height' name='height' required min = '10' value='$height'/>"; ?>
-        <label class="align-middle m-2 my-auto" for="width">Width:</label>
+        <label class="align-middle m-2 my-auto" for="width">Breedte:</label>
         <?php echo "<input class='form-control w-10 m-2' type='number' id='width' name='width' required min = '10' value='$width'/>"; ?>
-        <input class="btn btn-secondary m-2" type="submit" value="Generate">
+        <input class="btn btn-secondary m-2" type="submit" value="Genereer">
     </form>
   </div>
 
@@ -32,7 +32,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
       <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("right", "red")'><i class='fs-12 fa fa-arrow-right'></i></button>
     </span>
     <?php } ?>
-  <h2 class='float-right p-4' id='timer'>time: 0</h2>
+  <h2 class='float-right p-4' id='timer'>tijd: 0</h2>
   </span>
 </div>
 
@@ -93,7 +93,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     red: "down",
     blue: "down"
   };
-  let winner = "red";
+  let winner = "rood";
 
   let endh = Math.floor(Math.random() * (height - 1));
   let endw = Math.floor(Math.random() * (width - 1));
@@ -167,7 +167,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     ctx.fillRect(0 , 0, canvas.width, canvas.height);
     ctx.fillStyle = "black";
     ctx.font = "80px Arial";
-    ctx.fillText("Victory", w / 2 - ctx.measureText("Victory").width / 2 + scrollX, 75 + scrollY);
+    ctx.fillText("Victorie", w / 2 - ctx.measureText("Victorie").width / 2 + scrollX, 75 + scrollY);
     if (!vs) {
       let red_cells = countCells(lred);
       score = Math.floor((100000 * red_cells) / Math.floor((end_time - start_time)));
@@ -176,7 +176,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
       ctx.fillText(text, w / 2 - ctx.measureText(text).width / 2 + scrollX, 130 + scrollY);
     } else {
       ctx.font = "40px Arial";
-      let text = "player " + winner + " won!";
+      let text = "speler " + winner + " wint!";
       ctx.fillText(text, w / 2 - ctx.measureText(text).width / 2 + scrollX, 130 + scrollY);
     }
     ctx.drawImage(
@@ -186,14 +186,15 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
       h / 2,
       h / 2 // Schaal de hoogte naar de breedte
     );
-    ctx.font = "50px Arial";
-    retryX = w / 2 - ctx.measureText("try again").width / 2 - 25 + scrollX;
+    ctx.font = "30px Arial";
+    text = "speel opnieuw"
+    retryX = w / 2 - ctx.measureText(text).width / 2 - 25 + scrollX;
     retryY =  h - 95 + scrollY;
-    ctx.fillRect(retryX, retryY, 250, 80);
+    ctx.fillRect(retryX, retryY, ctx.measureText(text).width + 50, 80);
     ctx.fillStyle = "white";
-    ctx.fillRect(retryX + 5, retryY + 5, 240, 70);
+    ctx.fillRect(retryX + 5, retryY + 5, ctx.measureText(text).width + 40, 70);
     ctx.fillStyle = "black";
-    ctx.fillText("try again", retryX + 25, retryY + 50);
+    ctx.fillText(text, retryX + 25, retryY + 50);
   }
 
   function drawObjects() {
@@ -278,7 +279,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
             }
         }
     }
-    let text = "time: " + Math.floor((Date.now() - start_time) / 1000);
+    let text = "tijd: " + Math.floor((Date.now() - start_time) / 1000);
     document.getElementById('timer').innerText = text;
     //draw rest
     drawObjects();
@@ -532,7 +533,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     if (player == "red") {
       if(maze[newW][newH].color1 == green){
         finished = true;
-        winner = "red";
+        winner = "rood";
         end_time = Date.now();
         maze[currentcell[player][0]][currentcell[player][1]].color1 = lred;
         console.log("victory");
@@ -546,7 +547,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     } else {
       if(maze[newW][newH].color2 == green){
         finished = true;
-        winner = "blue";
+        winner = "blauw";
         end_time = Date.now();
         maze[currentcell[player][0]][currentcell[player][1]].color2 = lblue;
         console.log("victory");
@@ -616,9 +617,9 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     if (finished) {
       again =
         clickX > retryX && 
-        clickX < retryX + 250 &&
+        clickX < retryX + ctx.measureText(text).width + 50 &&
         clickY > retryY &&
-        clickY < retryY + 80;
+        clickY < retryY + 60;
         if (again) {
           location.reload();
         }
