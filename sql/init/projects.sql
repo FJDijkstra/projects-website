@@ -85,7 +85,7 @@ CREATE TABLE `counters` (
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
-  `password` text NOT NULL,
+  `password` varchar(255) NOT NULL,
   `role`int(1) NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 

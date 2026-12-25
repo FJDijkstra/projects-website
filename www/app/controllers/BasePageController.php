@@ -15,7 +15,8 @@ abstract class BasePageController extends Controller
     public function __construct()
     {
         if (isset($_GET['logout'])) {
-            unset($_SESSION['user']);
+            session_destroy();
+            session_start();
         }
     }
 
