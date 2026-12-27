@@ -31,4 +31,14 @@ class ErrorHandler
         }
         $_SESSION['success'] = [];
     }
+
+    public static function errorsPresent(): bool {
+        $errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+        return count($errors) > 0;
+    }
+
+    public static function successPresent(): bool {
+        $success = isset($_SESSION['success']) ? $_SESSION['success'] : [];
+        return count($success) > 0;
+    }
 }

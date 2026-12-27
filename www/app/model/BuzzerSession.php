@@ -59,6 +59,10 @@ class BuzzerSession {
     }
 
     public static function createNew(int $user, string $name) {
+        if (strlen($name) == 0) {
+            ErrorHandler::addError("Geen naam ingevuld");
+            return NULL;
+        }
         Database::instance()->storeQuery("INSERT INTO `buzzer_sessions` (user, name) VALUES ('$user', '$name')");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
@@ -70,6 +74,7 @@ class BuzzerSession {
     }
 
     public static function deleteBuzzerSession(int $id) {
+        Team::deleteTeamsBySession($id);
         Database::instance()->storeQuery('DELETE FROM buzzer_sessions WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);

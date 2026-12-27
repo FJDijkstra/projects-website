@@ -29,7 +29,7 @@
         }
         echo "<div class='counter-value w-25 bg-white m-2'>$counter->value</div>";
         if ($user_role >= 4 || $user_id == $counter->user) {
-            echo "<a onclick='deleteCounterButton($counter->id)' class='btn btn-danger m-2'><i class='fs-6 fa fa-trash'></i></a>";
+            echo "<a onclick='setPopupConfirm(`/counters?delete=$counter->id`, `Weet je zeker dat je <b>$counter->name</b> wil verwijderen?`);' class='btn btn-danger m-2'><i class='fs-6 fa fa-trash'></i></a>";
         }
         echo "</div>";
     }
@@ -59,11 +59,3 @@ if (!isset($_SESSION['user'])){
     </div>
 </form>
 </div>
-
-<script>
-    function deleteCounterButton(id) {
-        if (confirm("Weet je zeker dat je deze counter wilt verwijderen?")) {
-            window.location.href = "/counters?delete=" + id;
-        }
-    }
-</script>

@@ -56,6 +56,7 @@ class Team {
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
         if ($stmt->insert_id) {
+            ErrorHandler::addSuccess("Team ". $name ." is toegevoegd");
             return Team::getById($stmt->insert_id);
         }
 

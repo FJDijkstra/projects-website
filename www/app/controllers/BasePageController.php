@@ -31,7 +31,7 @@ abstract class BasePageController extends Controller
     {
         $this->template('header', ['title' => $this->get_title()]);
         $this->template('navbar', ['title' => $this->get_title()]);
-        $this->template('errors');
+        $this->template('popups');
         $this->get_content();
         $this->template('footer');
     }

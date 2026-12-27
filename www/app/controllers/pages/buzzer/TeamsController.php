@@ -26,7 +26,6 @@ class TeamsController extends BasePageController
     
         if(isset($_GET['teamname'])) {
             Team::createNew((string) $_GET['teamname'], $this->session->id);
-            ErrorHandler::addSuccess("Team " . $_GET['teamname'] . " is toegevoegd");
             header("location: /buzzer/teams?session=" . $this->session->id);
             exit;
         }

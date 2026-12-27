@@ -30,6 +30,18 @@ class SessionsController extends BasePageController
             header("location: /buzzer/sessions?session=" . $this->session_id);
             exit;
         }
+
+        $user = $_SESSION['user'] ?? NULL;
+        if(isset($_GET['delete'])) {
+            $id = (int) $_GET['delete'];
+            if ($user != NULL && ($user->role >= 4 || $user->id == BuzzerSession::getById($id)->user)){
+                BuzzerSession::deleteBuzzerSession($id);
+                header("location: /buzzer/sessions");
+                exit;
+            } else {
+                ErrorHandler::addError("Je hebt geen toestemming om deze session te verwijderen");
+            }
+        }
     }
     
     //display this pages content
