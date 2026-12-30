@@ -6,9 +6,11 @@ use MyApp\BasePageController;
  * HomeController Class
  *
  * Represents the controller for the home-related functionality.
+ * This page shows the home screen
  */
 class HomeController extends BasePageController
 {
+    //construct this controller
     public function __construct()
     {
         parent::__construct();
@@ -21,6 +23,7 @@ class HomeController extends BasePageController
         ]);
     }
 
+    //title of this page
     public function get_title(): string
     {
         return "Home";

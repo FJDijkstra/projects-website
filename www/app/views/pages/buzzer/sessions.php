@@ -4,12 +4,12 @@
 <br>
 <h4>Kies een sessie</h4>
 <form action="/buzzer/teams" class="form-group p-4">
-    <label  class="m-2 my-auto" for="team">Selecteer een sessie:</label>
+    <label  class="m-2 my-auto" for="session">Selecteer een sessie:</label>
     <div class="d-flex">
         <select name="session" id="session" required class='form-select m-2'>
             <?php
             foreach ($sessions as $session) {
-                echo "<option value='$session->id'>$session->name - $session->username</option>";
+                echo "<option " . ($session_id == $session->id ? 'selected' : '')  . " value='$session->id'>$session->name - $session->username</option>";
             }
             ?>
         </select>

@@ -26,7 +26,7 @@
         foreach ($feedback as $key => $fb) {
             echo "<div class='m-1 row'><span class='col-2'>$fb->username</span>";
             echo "<span class='col'>$fb->feedback</span>";
-            echo "<span class='col-4 float-end text-muted small'>$fb->timestamp</span></div>";
+            echo "<span class='col-4 float-end text-muted small'>". $fb->timestamp->format('j M o') ."</span></div>";
             if ($key != array_key_last($feedback)) {
                 echo "<hr>";
             }

@@ -36,6 +36,9 @@
                 <a class="nav-link" href="/counters">Counters</a>
             </li>
             <li class="nav-item">
+                <a class="nav-link" href="/server">Server</a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link" href="/size">Size</a>
             </li>
             <?php

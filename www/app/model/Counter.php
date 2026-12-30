@@ -1,27 +1,77 @@
 <?php
 namespace MyApp;
+
+use Error;
 use MyApp\Database;
 
+//Class representing a Counter, it has a name, value and visibility state
 class Counter {
-    public $id;
-    public $user;
-    public $name;
-    public $value;
-    public $visibility;
+    //id of the counter
+    public int $id;
 
+    //user that owns the counter
+    public int $user;
+
+    //name of the counter
+    public string $name;
+
+    //value of the counter
+    public int $value;
+
+    //visibility state of the counter, which can be on of the states below
+    public int $visibility;
+
+    //visibility states
+    // Everyone can view and edit the counter
     public const OTHERS_ALL = 1;
+    // Everyone can view the counter, but the owner can edit the counter
     public const OTHERS_VIEW = 2;
+    // Only the owner can view and edit the counter
     public const OTHERS_NONE = 3;
 
-    function __construct($id, $user, $name, $value, $visibility) {
+    //construct a Counter
+    function __construct(int $id, int $user, string $name, int $value, int $visibility) {
         $this->id = $id;
         $this->user = $user;
         $this->name = $name;
         $this->value = $value;
         $this->visibility = $visibility;
-    } 
+    }
 
-    public static function getById(int $id) {
+    //create a new Counter
+    public static function createNew(int $user, string $name, int $visibility) {
+        if ($name == "") {
+            ErrorHandler::addError("geen naam ingevuld");
+            return NULL;
+        }
+        if (strlen($name) > 20) {
+            ErrorHandler::addError("de naam is te lang");
+            return NULL;
+        }
+        if ($visibility > 3 || $visibility < 1) {
+             ErrorHandler::addError("geen geldige zichtbaarheids stand");
+            return NULL;
+        }
+        $counters = Counter::getCounters();
+        foreach ($counters as $counter) {
+            if ($counter->name == $name) {
+                ErrorHandler::addError("deze counter bestaat al");
+                return NULL;
+            }
+        }
+        Database::instance()->storeQuery("INSERT INTO `counters` (user, name, value, visibility) VALUES (?, ?, 0, ?)");
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->bind_param('isi', $user, $name, $visibility);
+        $stmt->execute();
+        if ($stmt->insert_id) {
+            return Counter::getById($stmt->insert_id);
+        }
+
+        return null;
+    }
+
+    //gets a Counter from the database based on the id
+    public static function getById(int $id): Counter|NULL {
         Database::instance()->storeQuery('SELECT * FROM counters WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
@@ -39,39 +89,9 @@ class Counter {
         }
 
         return NULL;
-
     }
 
-    public static function createNew(int $user, string $name, int $visibility) {
-        if ($name == "") {
-            ErrorHandler::addError("Geen naam ingevuld");
-            return NULL;
-        }
-        if (strlen($name) > 20) {
-            ErrorHandler::addError("De naam is te lang");
-            return NULL;
-        }
-        if ($visibility > 3 || $visibility < 1) {
-             ErrorHandler::addError("Geen geldige zichtbaarheids stand");
-            return NULL;
-        }
-        $counters = Counter::getCounters();
-        foreach ($counters as $counter) {
-            if ($counter->name == $name) {
-                ErrorHandler::addError("Deze counter bestaat al");
-                return NULL;
-            }
-        }
-        Database::instance()->storeQuery("INSERT INTO `counters` (user, name, value, visibility) VALUES ('$user', '$name', 0, '$visibility')");
-        $stmt = Database::instance()->prepareStoredQuery();
-        $stmt->execute();
-        if ($stmt->insert_id) {
-            return Counter::getById($stmt->insert_id);
-        }
-
-        return null;
-    }
-
+    //get all Counters from the database
     public static function getCounters(): array {
         Database::instance()->storeQuery('SELECT * FROM counters');
         $stmt = Database::instance()->prepareStoredQuery();
@@ -80,63 +100,78 @@ class Counter {
 
         $counters = [];
         while ($counter_data = $result->fetch_assoc()) {
-            $counters[$counter_data['id']] = new Counter(
+            array_push($counters, new Counter(
                 $counter_data['id'],
                 $counter_data['user'],
                 $counter_data['name'],
                 $counter_data['value'],
                 $counter_data['visibility']
-            );
+            ));
         }
 
         return $counters;
     }
 
-    public static function incrementCounter(int $id, int $increment= 1) {
+    //increment the Counter with a certain amount
+    public function incrementCounter(int $increment= 1): Counter|NULL {
         Database::instance()->storeQuery('UPDATE counters SET value = value + ? WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param(
             'ii',
             $increment,
-            $id
+            $this->id
         );
         $stmt->execute();
 
-        return Counter::getById($id);
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de counter niet verhogen");
+            return NULL;
+        }
+
+        return Counter::getById($this->id);
     }
 
-    public static function decrementCounter(int $id, int $decrement= 1) {
+    //decrement the counter with a certain amount
+    public function decrementCounter(int $decrement= 1): Counter|NULL {
         Database::instance()->storeQuery('UPDATE counters SET value = value - ? WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param(
             'ii',
             $decrement,
-            $id
+            $this->id
         );
         $stmt->execute();
 
-        return Counter::getById($id);
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de counter niet verlagen");
+            return NULL;
+        }
+
+        return Counter::getById($this->id);
     }
 
-    public static function deleteCounter(int $id) {
+    //delete a Counter from the database based on id
+    public static function deleteCounter(int $id): void {
         Buzz::deleteBuzzesFromTeam($id);
         Database::instance()->storeQuery('DELETE FROM counters WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
         $stmt->execute();
+
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de counter niet verwijderen");
+        }
     }
 
-    public static function deleteAllCounters() {
+    //delete all Counters from the database
+    public static function deleteAllCounters(): void {
         Database::instance()->storeQuery('DELETE FROM counters');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
-    }
 
-    public static function clearCounterValues() {
-        Database::instance()->storeQuery('UPDATE counters SET value = 0');
-        $stmt = Database::instance()->prepareStoredQuery();
-        $stmt->execute();
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de counters niet verwijderen");
+        }
     }
-
 }
 ?>

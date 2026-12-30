@@ -7,13 +7,16 @@ use MyApp\MazeData;
  * LeaderboardController Class
  *
  * Represents the controller for the maze-related functionality.
+ * This page shows the leaderboard for all maze-related statistics. 
  */
 class LeaderboardController extends BasePageController
 {
+    //construct this controller
     public function __construct()
     {
         parent::__construct();
     }
+    
     //display this pages content
     public function get_content()
     {
@@ -24,6 +27,7 @@ class LeaderboardController extends BasePageController
         ]);
     }
 
+    //title of this page
     public function get_title(): string
     {
         return "Maze";

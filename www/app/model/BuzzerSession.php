@@ -2,16 +2,22 @@
 namespace MyApp;
 use MyApp\Database;
 
+//Class representing a buzzer session which teams can be added to
 class BuzzerSession {
-    public $id;
+    //id of the buzzer session
+    public int $id;
 
-    public $user;
+    //id of the user that owns the session and has admin access to this session
+    public int $user;
 
-    public $name;
+    //name of the session
+    public string $name;
 
-    public $username;
+    //name of the user that owns the session
+    public string $username;
 
-    function __construct($id, $user, $name, $username) {
+    //construct new BuzzerSession
+    function __construct(int $id, int $user, string $name, string $username) {
         $this->id = $id;
         $this->user = $user;
         $this->name = $name;
@@ -19,7 +25,24 @@ class BuzzerSession {
 
     } 
 
-    public static function getById(int $id) {
+    //create a new BuzzerSession
+    public static function createNew(int $user, string $name): BuzzerSession|NULL {
+        if (strlen($name) == 0) {
+            ErrorHandler::addError("geen naam ingevuld");
+            return NULL;
+        }
+        Database::instance()->storeQuery("INSERT INTO `buzzer_sessions` (user, name) VALUES ('$user', '$name')");
+        $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->execute();
+        if ($stmt->insert_id) {
+            return BuzzerSession::getById($stmt->insert_id);
+        }
+
+        return NULL;
+    }
+
+    //get BuzzerSession from database based on id
+    public static function getById(int $id): BuzzerSession|NULL {
         Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id WHERE buzzer_sessions.id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
@@ -36,10 +59,10 @@ class BuzzerSession {
         }
 
         return NULL;
-
     }
 
-    public static function getBuzzerSessions() {
+    //get all buzzer sessions from the database
+    public static function getBuzzerSessions(): array {
         Database::instance()->storeQuery('SELECT buzzer_sessions.*, users.username FROM `buzzer_sessions` LEFT JOIN users ON buzzer_sessions.user = users.id ORDER BY buzzer_sessions.name');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
@@ -47,44 +70,39 @@ class BuzzerSession {
 
         $sessions = [];
         while ($session_data = $result->fetch_assoc()) {
-            $sessions[] = new BuzzerSession(
+            array_push($sessions, new BuzzerSession(
                 $session_data['id'],
                 $session_data['user'],
                 $session_data['name'],
                 $session_data['username']
-            );
+            ));
         }
 
         return $sessions;
     }
 
-    public static function createNew(int $user, string $name) {
-        if (strlen($name) == 0) {
-            ErrorHandler::addError("Geen naam ingevuld");
-            return NULL;
-        }
-        Database::instance()->storeQuery("INSERT INTO `buzzer_sessions` (user, name) VALUES ('$user', '$name')");
-        $stmt = Database::instance()->prepareStoredQuery();
-        $stmt->execute();
-        if ($stmt->insert_id) {
-            return BuzzerSession::getById($stmt->insert_id);
-        }
-
-        return null;
-    }
-
-    public static function deleteBuzzerSession(int $id) {
+    //deletes a BuzzerSession from the database based on id
+    public static function deleteBuzzerSession(int $id): void {
         Team::deleteTeamsBySession($id);
         Database::instance()->storeQuery('DELETE FROM buzzer_sessions WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
         $stmt->execute();
+
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("verwijderen van de sessie is mislukt");
+        }
     }
 
-    public static function deleteAllBuzzerSessions() {
+    //deletes all BuzzerSessions from the database
+    public static function deleteAllBuzzerSessions(): void {
         Database::instance()->storeQuery('DELETE FROM buzzer_sessions');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
+
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("verwijderen van alle sessies is mislukt");
+        }
     }
 }
 ?>

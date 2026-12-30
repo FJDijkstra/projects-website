@@ -9,28 +9,37 @@ use MyApp\Buzz;
  * BuzzerController Class
  *
  * Represents the controller for the buzzer-related functionality.
+ * Shows the buzzer of a certain team which can be pressed to create a Buzz
  */
 class BuzzerController extends BasePageController
 {
-    private Team $team;
+    //the team of which the buzzer is shown
+    private Team|NULL $team = NULL;
+
+    //construct this controller
     public function __construct()
     {
         parent::__construct();
-        
-        $team = NULL;
-        $teamid = isset($_GET['team']) ? (int) $_GET['team'] : 0;
-        if ($teamid > 0) {
-            $team = Team::getById($teamid);
-        }
-        if ($team == NULL) {
-            ErrorHandler::addError("Je team is verwijderd, kies een ander team");
+    
+        //get team and check if it exists
+        if (isset($_GET['team'])){
+            $this->team = Team::getById((int) $_GET['team']);
+            if ($this->team == NULL) {
+                ErrorHandler::addError("kon team niet vinden, kies opnieuw");
+                header("location: /buzzer/teams");
+                exit;
+            }
+        } else {
+            ErrorHandler::addError("geen team geselecteerd");
             header("location: /buzzer/teams");
             exit;
         }
-        $this->team = $team;
+        
+        // Handle various actions based on GET parameters
+        //create a Buzz for this team
         if (isset($_GET['buzzed'])) {
-            Buzz::createNew($teamid);
-            header("location: /buzzer?team=$teamid");
+            Buzz::createNew($this->team->id);
+            header("location: /buzzer?team=". $this->team->id);
             exit;
         }
     }
@@ -43,6 +52,7 @@ class BuzzerController extends BasePageController
         'teamid' => $this->team->id,]);
     }
 
+    //title of this page
     public function get_title(): string
     {
         return "Buzzer";

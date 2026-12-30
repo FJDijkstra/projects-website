@@ -2,19 +2,27 @@
 namespace MyApp;
 use MyApp\Database;
 
+//Class representing all statistics tracked for the maze minigame
 class MazeData {
+    //id of the mazedata
     public int $id;
 
+    //the user to whom the statistics belong
     public int $user;
 
+    //highest score achieved
     public int $highscore;
 
+    //number of mazes completed
     public int $completions;
 
+    //biggest maze completed height x width
     public int $biggest;
 
+    //username of the user
     public string $username;
 
+    //construct a MazeData
     function __construct(int $id, int $user, int $highscore, int $completions, int $biggest, string $username) {
         $this->id = $id;
         $this->user = $user;
@@ -24,9 +32,11 @@ class MazeData {
         $this->username = $username;
     } 
 
-    public static function createNew(int $user, $highscore = 0, $completions = 0, $biggest = 0) {
-        Database::instance()->storeQuery("INSERT INTO `maze_data` (user, highscore, completions, biggest) VALUES ($user, $highscore, $completions, $biggest)");
+    //create a new MazeData
+    public static function createNew(int $user, $highscore = 0, $completions = 0, $biggest = 0): MazeData|NULL {
+        Database::instance()->storeQuery("INSERT INTO `maze_data` (user, highscore, completions, biggest) VALUES (?, ?, ?, ?)");
         $stmt = Database::instance()->prepareStoredQuery();
+        $stmt->bind_param('iiii', $user, $highscore, $completions, $biggest);
         $stmt->execute();
         if ($stmt->insert_id) {
             return MazeData::getById($stmt->insert_id);
@@ -35,7 +45,8 @@ class MazeData {
         return null;
     }
 
-    public static function getById(int $id) {
+    //get MazeData from the database based on id
+    public static function getById(int $id): MazeData|NULL {
         Database::instance()->storeQuery('SELECT maze_data.*, users.username FROM maze_data LEFT JOIN users ON maze_data.user = users.id WHERE maze_data.id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
@@ -57,7 +68,8 @@ class MazeData {
 
     }
 
-    public static function getByUserId(int $user_id) {
+    //get MazeData from the database based on the user
+    public static function getByUserId(int $user_id): MazeData|NULL {
         Database::instance()->storeQuery('SELECT maze_data.*, users.username FROM maze_data LEFT JOIN users ON maze_data.user = users.id WHERE maze_data.user = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $user_id);
@@ -79,7 +91,12 @@ class MazeData {
 
     }
 
+    //gets all MazeData from the database
     public static function getMazeData(string $order): array {
+        if (!in_array($order, ['highscore', 'completions', 'biggest'])){
+            ErrorHandler::addError('kan niet sorteren op deze waarde');
+            return [];
+        }
         Database::instance()->storeQuery("SELECT maze_data.*, users.username FROM maze_data LEFT JOIN users ON maze_data.user = users.id ORDER BY `$order` DESC");
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
@@ -100,14 +117,12 @@ class MazeData {
         return $maze_datas;
     }
 
-    public static function finishedGame(int $user_id, int $score, int $size) {
+    //update the statistics for a user based on the results of a game
+    public static function finishedGame(int $user_id, int $score, int $size): MazeData|NULL {
         $maze_data = MazeData::getByUserId($user_id);
         if ($maze_data == NULL) {
             //create new maze data
-            $data = MazeData::createNew($user_id, $score, 1, $size);
-            if ($data == NULL) {
-                ErrorHandler::addError("kon de nieuwe score niet updaten");
-            }
+            MazeData::createNew($user_id, $score, 1, $size);
         } else {
             //update maze data
             $new_score = $maze_data->highscore;
@@ -125,21 +140,36 @@ class MazeData {
                 $new_size,
                 $maze_data->id);
             $stmt->execute();
+
+            if ($stmt->errno > 0) {
+                ErrorHandler::addError("kon statistieken niet updaten");
+                return NULL;
+            }
         }
+        return MazeData::getByUserId($user_id);
     }
 
-    public static function deleteMazeData(int $id) {
+    //delete MazeData from the database based on id
+    public static function deleteMazeDataById(int $id): void {
         Database::instance()->storeQuery('DELETE FROM maze_data WHERE id = ?');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->bind_param('i', $id);
         $stmt->execute();
+
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de statistieken niet verwijderen");
+        }
     }
 
-    public static function deleteAllMaze_Data() {
+    //delete all MazeData from the database
+    public static function deleteAllMazeData(): void {
         Database::instance()->storeQuery('DELETE FROM maze_data');
         $stmt = Database::instance()->prepareStoredQuery();
         $stmt->execute();
-    }
 
+        if ($stmt->errno > 0) {
+            ErrorHandler::addError("kon de statistieken niet verwijderen");
+        }
+    }
 }
 ?>
