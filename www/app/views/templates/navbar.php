@@ -10,7 +10,7 @@
             </li>
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkMaze" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Maze
+                Doolhof
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMaze">
                 <a class="dropdown-item" href="/maze">1 Speler</a>
@@ -39,7 +39,7 @@
                 <a class="nav-link" href="/server">Server</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/size">Size</a>
+                <a class="nav-link" href="/size">Grootte</a>
             </li>
             <?php
             if (isset($_SESSION['user'])) {

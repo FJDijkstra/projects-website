@@ -37,9 +37,11 @@ class App {
         $this->router->addRoute('', 'pages/@HomeController@index');
         $this->router->addRoute('home', 'pages/@HomeController@index');
         //maze
+        $this->router->addRoute('maze-nav', 'pages/maze/@MazeNavController@index');
         $this->router->addRoute('maze', 'pages/maze/@MazeController@index');
         $this->router->addRoute('maze/leaderboard', 'pages/maze/@LeaderboardController@index');
         //memory
+        $this->router->addRoute('memory-nav', 'pages/memory/@MemoryNavController@index');
         $this->router->addRoute('memory', 'pages/memory/@MemoryController@index');
         $this->router->addRoute('memory/leaderboard', 'pages/memory/@LeaderboardController@index');
         //size

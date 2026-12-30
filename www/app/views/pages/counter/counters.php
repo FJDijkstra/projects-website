@@ -29,7 +29,7 @@
         }
         echo "<div class='counter-value w-25 bg-white m-2'>$counter->value</div>";
         if ($user_role >= 4 || $user_id == $counter->user) {
-            echo "<a onclick='setPopupConfirm(`/counters?delete=$counter->id`, `Weet je zeker dat je <b>$counter->name</b> wil verwijderen?`);' class='btn btn-danger m-2'><i class='fs-6 fa fa-trash'></i></a>";
+            echo "<a onclick='setPopupConfirm(`/counters?delete=$counter->id`, `Weet je zeker dat je <b>$counter->name</b> wil verwijderen?`);' class='btn btn-danger m-2'><i class='fs-6 bi bi-trash-fill'></i></a>";
         }
         echo "</div>";
     }

@@ -25,17 +25,17 @@ foreach ($teams as $key => $team) {
     echo "<li class='row align-items-center'>";
     echo "<span class='fw-bold col-5 text-start'>$team->name </span>";
     echo "<span class='col-5 text-end d-flex flex-row align-items-center'>";
-    echo "<span class='flex-fill text-end float-start'><a class='m-1 btn btn-danger' href='?removePoint=$team->id&session_id=$session_id'><i class='fs-6 fa fa-minus'></i></a></span>";
+    echo "<span class='flex-fill text-end float-start'><a class='m-1 btn btn-danger' href='?removePoint=$team->id&session_id=$session_id'><i class='fs-5 bi bi-dash'></i></a></span>";
     echo "<span class='text-muted flex-fill'><form>";
     echo "<input type='hidden' value='$session_id' id='session_id' name='session_id'>";
     echo "<input type='hidden' value='$team->id' id='setPoints' name='setPoints'>";
     echo "<input class='form-control text-center' type='number' id='newPoints' name='newPoints' onChange='this.form.submit()' value='$team->points'>";
     echo "</form></span>";
-    echo "<span class='flex-fill text-end float-end'><a class='m-1 btn btn-success' href='?addPoint=$team->id&session_id=$session_id'><i class='fs-6 fa fa-plus'></i></a></span></span>";
-    echo "<span class='col-2 text-end'><a class='m-1 btn btn-danger' onClick='setPopupConfirm(`?deleteTeam=$team->id&session_id=$session_id`, `Weet je zeker dat je <b>$team->name</b> wil verwijderen?`)'><i class='fs-6 fa fa-trash'></i></a></span>";
+    echo "<span class='flex-fill text-end float-end'><a class='m-1 btn btn-success' href='?addPoint=$team->id&session_id=$session_id'><i class='fs-5 bi bi-plus'></i></a></span></span>";
+    echo "<span class='col-2 text-end'><a class='m-1 btn btn-danger' onClick='setPopupConfirm(`?deleteTeam=$team->id&session_id=$session_id`, `Weet je zeker dat je <b>$team->name</b> wil verwijderen?`)'><i class='fs-5 bi bi-trash-fill'></i></a></span>";
     echo "</li>";
     if ($key != array_key_last($teams)) {
-        echo "<hr>";
+        echo "<hr class='m-1'>";
     }
 }
 ?>

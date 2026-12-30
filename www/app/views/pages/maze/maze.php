@@ -26,10 +26,10 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
   <span id='maze-bottom-bar' class='d-flex w-100 justify-content-between'>
     <?php if(!$vs) { ?>
     <span id='arrows' class='float-left px-4 '>
-      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("left", "red")'><i class='fs-12 fa fa-arrow-left'></i></button>
-      <button class='maze-button btn btn-primary align-middle fs-3' onclick='move("up", "red")'><i class='fs-12 fa fa-arrow-up'></i></button>
-      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("down", "red")'><i class='fs-12 fa fa-arrow-down'></i> </button>
-      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("right", "red")'><i class='fs-12 fa fa-arrow-right'></i></button>
+      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("left", "red")'><i class='fs-12 bi bi-arrow-left'></i></button>
+      <button class='maze-button btn btn-primary align-middle fs-3' onclick='move("up", "red")'><i class='fs-12 bi bi-arrow-up'></i></button>
+      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("down", "red")'><i class='fs-12 bi bi-arrow-down'></i> </button>
+      <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("right", "red")'><i class='fs-12 bi bi-arrow-right'></i></button>
     </span>
     <?php } ?>
   <h2 class='float-right p-4' id='timer'>tijd: 0</h2>
