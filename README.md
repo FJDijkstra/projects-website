@@ -1,8 +1,8 @@
-# Website containing my root
+# Website containing my projects
 
 ## Overview
 
-This PHP website contains all root I wanted to make. Most of these are fun games. The website include the following
+This PHP website contains all projects I wanted to make. Most of these are fun games. The website include the following
 
 ### 1. Memory
 
