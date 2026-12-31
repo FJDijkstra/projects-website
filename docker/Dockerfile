@@ -1,6 +1,6 @@
 # Use the official PHP image
 # Use the official PHP Apache image
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # Enable Apache mod_rewrite (optional but common for PHP apps)
 RUN a2enmod rewrite
