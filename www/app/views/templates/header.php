@@ -13,4 +13,4 @@
     <script src="/node_modules/jquery/jquery.min.js"></script>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="vh-100">
+<body class="min-vh-100 position-relative x-scroll-hidden y-scroll-auto">

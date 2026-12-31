@@ -23,7 +23,7 @@ $width = isset($_GET['width']) ? max($_GET['width'], 10) : 20;
     </div>
   </div>
 
-  <span id='maze-bottom-bar' class='d-flex w-100 justify-content-between'>
+  <span id='maze-bottom-bar' class='d-flex mb-1 w-100 justify-content-between'>
     <?php if(!$vs) { ?>
     <span id='arrows' class='float-left px-4 '>
       <button class='maze-button btn btn-primary align-middle fs-3 ' onclick='move("left", "red")'><i class='fs-12 bi bi-arrow-left'></i></button>

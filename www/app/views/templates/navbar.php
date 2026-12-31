@@ -9,23 +9,12 @@
                 <a class="nav-link" href="/home">Home</a>
             </li>
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkMaze" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Doolhof
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkGame" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Spellen
                 </a>
-                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMaze">
-                <a class="dropdown-item" href="/maze">1 Speler</a>
-                <a class="dropdown-item" href="/maze?vs=1">2 Speler</a>
-                <a class="dropdown-item" href="/maze/leaderboard">Leaderboard</a>
-                </div>
-            </li>
-            <li class="nav-item">
-                <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkMemory" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                (Meme)ory
-                </a>
-                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkMemory">
-                <a class="dropdown-item" href="/memory">Spel</a>
-                <a class="dropdown-item" href="/memory/leaderboard">Leaderboard</a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkGame">
+                <a class="dropdown-item" href="/maze-nav">Doolhof</a>
+                <a class="dropdown-item" href="/memory-nav">(Meme)ory</a>
                 </div>
             </li>
             </li>
@@ -36,10 +25,14 @@
                 <a class="nav-link" href="/counters">Counters</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/server">Server</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/size">Grootte</a>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkInfo" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Informatie
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkInfo">
+                <a class="dropdown-item" href="/server">Server</a>
+                <a class="dropdown-item" href="/size">Grootte</a>
+                </div>
             </li>
             <?php
             if (isset($_SESSION['user'])) {
@@ -59,18 +52,18 @@
             }
             ?>
             <div class="w-100">
-                <li class="nav-item dropdown float-md-end">
+                <li class="user-nav nav-item dropdown float-md-end">
                     <?php
                     if (isset($_SESSION['user'])) {
-                        echo '<a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkUser" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                ' . $_SESSION['user']->username . '
-                </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLinkUser">
-                        <a class="dropdown-item" href="/user">Profiel</a>
-                        <a class="dropdown-item" href="?' . $_SERVER["QUERY_STRING"] . '&logout=1">Log uit</a>
-                        </div>';
+                        echo '<a class="nav-link dropdown-toggle float-md-end" href="#" id="navbarDropdownMenuLinkUser" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                ' . $_SESSION['user']->username . '
+                                </a>
+                                <div class="dropdown-menu " aria-labelledby="navbarDropdownMenuLinkUser">
+                                <a class="dropdown-item" href="/user">Profiel</a>
+                                <a class="dropdown-item" href="?' . $_SERVER["QUERY_STRING"] . '&logout=1">Log uit</a>
+                            </div>';
                     } else {
-                        echo "<a class='nav-link' href='/login'>Login</a>";
+                        echo "<a class='nav-link float-md-end' href='/login'>Login</a>";
                     }
                     ?>
                 </li>

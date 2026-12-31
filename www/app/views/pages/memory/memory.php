@@ -21,7 +21,7 @@
 
     let navset = document.getElementById("navbar").offsetHeight;
     let header = document.getElementById("memory-title").offsetHeight;
-    canvas.height = Math.max((cardsOnCol * (cardSize + spacing)) + yOffset * 7, window.innerHeight - navset - header);
+    canvas.height = Math.max((cardsOnCol * (cardSize + spacing)) + yOffset * 4, window.innerHeight - navset - header);
 
     let cardAmount = cardsOnRow * cardsOnCol;
 
